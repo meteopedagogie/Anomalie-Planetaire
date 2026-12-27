@@ -12,6 +12,9 @@ from graphiques import tracer, tracer_mois
 
 B = "https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_"
 SERIES = [("Air, monde entier", "2t_global", "2t", 1940, "air", "Température mondiale de l'air", "à 2 mètres, monde entier"), ("Océans, 60°S-60°N", "sst_60S-60N_ocean", "sst", 1979, "oceans", "Température de surface des océans", "de 60°S à 60°N")]
+# Écart entre 1850-1900 et 1991-2020, mois par mois (°C) : différence des deux anomalies publiées dans les bulletins mensuels de Copernicus.
+# Février et juin sont précisés au millième pour retomber sur les valeurs publiées après arrondi.
+PREINDUSTRIEL = [.96, .957, .95, .91, .87, .828, .80, .80, .81, .85, .89, .93]
 MOIS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
 
 
@@ -97,17 +100,27 @@ def rubrique_mois(S, court, titre_, zone, debut):
         T = mensuel(S, an)
         fin = max(j for j in S if j.year == an)
         note = f"Mois en cours, du 1er au {fin.day}" if T[-1][5] else ""
-        tracer_mois(T, an, f"{titre_} : anomalies mensuelles en {an}", f"Écart moyen de chaque mois à la normale 1991-2020, {zone}, depuis {debut}", f"{court}_mois_{an}", nb, note,
-                    f"Source : C3S/ECMWF, ERA5 (Climate Pulse). Données jusqu'au {fr(fin)}.")
+        pre = court == "air"
+        D = [(m, e + PREINDUSTRIEL[m - 1], x + PREINDUSTRIEL[m - 1], a, k, p) for m, e, x, a, k, p in T] if pre else T
+        ref = "l'ère préindustrielle (1850-1900)" if pre else "la normale 1991-2020"
+        tracer_mois(D, an, f"{titre_} : anomalies mensuelles en {an}", f"Écart moyen de chaque mois à {ref}, {zone}, records depuis {debut}", f"{court}_mois_{an}", nb, note,
+                    f"Source : C3S/ECMWF, ERA5 (Climate Pulse). Données jusqu'au {fr(fin)}.", 1.5 if pre else None)
         md += [f"### Anomalies par mois en {an}", "", f"![Anomalies mensuelles {an}](images/{court}_mois_{an}.png)", "",
-               f"| Mois | Écart à la normale | Rang depuis {debut} | Record précédent |", "|---|---|---|---|"]
-        md += [f"| {MOIS[m - 1].capitalize()}{f' (du 1er au {fin.day})' if p else ''} | **{nb(e, True)} °C** | {rang(k)} | {nb(x, True)} °C en {a} |" for m, e, x, a, k, p in T] + [""]
+               "| Mois | " + ("Écart à 1850-1900 | " if pre else "") + f"Écart à 1991-2020 | Rang depuis {debut} | Record précédent |", "|---|---|---|---|" + ("---|" if pre else "")]
+        md += [f"| {MOIS[m - 1].capitalize()}{f' (du 1er au {fin.day})' if p else ''} | " + (f"**{nb(y, True)} °C** | {nb(e, True)} °C" if pre else f"**{nb(e, True)} °C**")
+               + f" | {rang(k)} | {nb(z, True)} °C en {a} |" for (m, e, x, a, k, p), (_, y, z, *_r) in zip(T, D)] + [""]
+        if pre:
+            md += ["Écart à 1850-1900 : estimation, avec les décalages mensuels de Copernicus. Un mois au-dessus de 1,5 °C ne signifie pas que l'accord de Paris est dépassé : "
+                   "son seuil porte sur une moyenne de long terme.", ""]
     L = [[a, *(f"{v:.3f}" if v is not None else "" for v in
                (lambda z: [sum(z[m]) / len(z[m]) if m in z else None for m in range(1, 13)])({m: [v[1] for j, v in S.items() if j.year == a and j.month == m] for m in range(1, 13) if any(j.year == a and j.month == m for j in S)}))]
          for a in range(debut, d.year + 1)]
     os.makedirs("donnees", exist_ok=True)
     with open(f"donnees/{court}_anomalies_mensuelles.csv", "w", newline="", encoding="utf-8") as f:
         csv.writer(f).writerows([["annee"] + MOIS] + L)
+    if court == "air":
+        with open("donnees/air_anomalies_mensuelles_preindustriel.csv", "w", newline="", encoding="utf-8") as f:
+            csv.writer(f).writerows([["annee"] + MOIS] + [[l[0]] + [f"{float(v) + PREINDUSTRIEL[i]:.3f}" if v else "" for i, v in enumerate(l[1:])] for l in L])
     return md
 
 
@@ -132,8 +145,7 @@ def main():
             md.append(f"| {titre} | {nb(m)} °C | {nb(a, True)} °C | {rang(k)} |")
         md += ["", "| Record à battre | Valeur | Date |", "|---|---|---|"]
         md += [f"| {n.capitalize()} | {nb(m[0])} °C | {fr(m[1])} |" for n, m in rec] + [""]
-        if court == "air":
-            md += rubrique_mois(S, court, titre_, zone, debut)
+        md += rubrique_mois(S, court, titre_, zone, debut)
         B_ = []
         for k in range(30):
             j = d - dt.timedelta(k)

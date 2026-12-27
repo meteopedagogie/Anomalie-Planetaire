@@ -76,7 +76,7 @@ def tracer(S, ecart, titre, sous_titre, fichier, nb, date_fr):
     plt.close(fig)
 
 
-def tracer_mois(T, an, titre, sous_titre, fichier, nb, note, source):
+def tracer_mois(T, an, titre, sous_titre, fichier, nb, note, source, seuil=None):
     """T : [(mois 1-12, écart, record précédent, année du record, rang, partiel)]"""
     fig = plt.figure(figsize=(16, 9), dpi=120, facecolor="white")
     ax = fig.add_axes([.065, .125, .915, .665])
@@ -93,6 +93,8 @@ def tracer_mois(T, an, titre, sous_titre, fichier, nb, note, source):
         ax.text(m, haut * .03 if dedans else max(e, r, 0) + haut * .08, nb(e, True), ha="center", va="bottom", fontsize=19, fontweight="bold",
                 color="white" if dedans and not partiel else ENCRE, zorder=5)
     ax.axhline(0, color=ENCRE, lw=1.5, zorder=3)
+    if seuil:
+        ax.axhline(seuil, color=AUTRES[0], lw=2.5, ls=(0, (4, 2.5)), zorder=3)
     ax.set_xlim(.4, 12.6)
     ax.set_ylim(bas * 1.15, haut * 1.12)
     ax.set_xticks(range(1, 13), MOIS, fontsize=17, color=GRIS)
@@ -108,7 +110,9 @@ def tracer_mois(T, an, titre, sous_titre, fichier, nb, note, source):
     from matplotlib.lines import Line2D
     from matplotlib.patches import Patch
     h = [Patch(color=ROUGE, label=str(an))] + ([Patch(color="#f0a79f", label=note)] if note else []) + [Line2D([], [], color=ENCRE, lw=3, label=f"Record du mois avant {an}, avec son année")]
-    fig.legend(handles=h, loc="upper left", bbox_to_anchor=(.012, .872), ncols=3, frameon=False, fontsize=16, labelcolor=ENCRE, handlelength=1.6, columnspacing=1.8)
+    if seuil:
+        h.append(Line2D([], [], color=AUTRES[0], lw=2.5, ls=(0, (4, 2.5)), label=f"{seuil:.1f} °C".replace(".", ",")))
+    fig.legend(handles=h, loc="upper left", bbox_to_anchor=(.012, .872), ncols=4, frameon=False, fontsize=16, labelcolor=ENCRE, handlelength=1.6, columnspacing=1.8)
     fig.text(.02, .025, source, fontsize=14, color=GRIS)
     fig.text(.98, .025, "Réalisation météopédagogie", fontsize=14, fontweight="bold", color=ENCRE, ha="right")
     os.makedirs("images", exist_ok=True)
