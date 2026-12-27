@@ -1,0 +1,30 @@
+name: Temperature de la planete
+
+on:
+  schedule:
+    - cron: "20 5 * * *"
+    - cron: "20 11 * * *"   # second passage, en cas de retard
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: pulse
+
+jobs:
+  pulse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python pulse.py
+      - name: Enregistrer
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add donnees README.md
+          git diff --cached --quiet || (git commit -m "Temperature du jour" && git push)

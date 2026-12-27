@@ -1,0 +1,109 @@
+"""Température mondiale de l'air et des océans (Copernicus, Climate Pulse) : valeur du jour, écart à la normale, rang et records."""
+import csv
+import datetime as dt
+import io
+import time
+
+import requests
+
+B = "https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_"
+SERIES = [("Air, monde entier", "2t_global", "2t", 1940), ("Océans, 60°S-60°N", "sst_60S-60N_ocean", "sst", 1979)]
+MOIS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
+
+
+def fr(d, annee=True):
+    return f"{'1er' if d.day == 1 else d.day} {MOIS[d.month - 1]}" + (f" {d.year}" if annee else "")
+
+
+def nb(v, signe=False):
+    return f"{v:{'+' if signe else ''}.2f}".replace(".", ",").replace("-", "−")
+
+
+def rang(r):
+    return "**le plus chaud**" if r == 1 else f"{r}e plus chaud"
+
+
+def lire(fichier, colonne, debut):
+    """{date: (température, écart, statut)}, contrôlé : début attendu, aucun jour manquant, valeurs plausibles."""
+    for essai in range(5):
+        try:
+            r = requests.get(B + fichier + ".csv", timeout=60)
+            r.raise_for_status()
+            break
+        except requests.RequestException:
+            if essai == 4:
+                raise
+            time.sleep(30)
+    r.encoding = "utf-8"
+    L = csv.DictReader(io.StringIO("\n".join(l for l in r.text.splitlines() if not l.startswith("#"))))
+    S = {dt.date.fromisoformat(l["date"]): (float(l[colonne]), float(l["ano_91-20"]), l["status"]) for l in L if l[colonne]}
+    a, b = min(S), max(S)
+    if a != dt.date(debut, 1, 1) or len(S) != (b - a).days + 1 or not all(5 < v[0] < 30 for v in S.values()):
+        raise SystemExit(f"{fichier} : série incomplète ou anormale, rien n'est publié")
+    return S
+
+
+def etude(S, d):
+    """Rang et records du jour d, comparés seulement aux jours précédents."""
+    v = S[d][0]
+    P = {j: x[0] for j, x in S.items() if j < d}
+
+    def maxi(f):
+        z = [(x, j) for j, x in P.items() if f(j)]
+        return max(z) if z else None
+    memes = [x for j, x in P.items() if (j.month, j.day) == (d.month, d.day)]
+    rec = [(nom, m) for nom, m in (("absolu", maxi(lambda j: True)), (f"pour un mois {'d’' if MOIS[d.month - 1][0] in 'ao' else 'de '}{MOIS[d.month - 1]}", maxi(lambda j: j.month == d.month)),
+                                  (f"pour un {fr(d, False)}", maxi(lambda j: (j.month, j.day) == (d.month, d.day)))) if m]
+    return 1 + sum(x > v for x in memes), rec, [(n, m) for n, m in rec if v > m[0]]
+
+
+def moyenne(S, d, debut):
+    """Moyenne du début de la période à d, et rang parmi les mêmes périodes des autres années."""
+    M = {}
+    for a in range(min(S).year, d.year + 1):
+        z = [x[0] for j, x in S.items() if j.year == a and (debut.month, debut.day) <= (j.month, j.day) <= (d.month, d.day)]
+        M[a] = sum(z) / len(z)
+    e = [x[1] for j, x in S.items() if debut <= j <= d]
+    return M[d.year], sum(e) / len(e), 1 + sum(m > M[d.year] for m in M.values())
+
+
+def main():
+    md, tout = ["# Température de la planète", ""], []
+    for nom, fichier, col, debut in SERIES:
+        S = lire(fichier, col, debut)
+        d = max(S)
+        v, e, statut = S[d]
+        r, rec, battus = etude(S, d)
+        md += [f"## {nom} : {fr(d)}", "", f"**{nb(v)} °C**, soit **{nb(e, True)} °C** par rapport à la normale 1991-2020"
+               + (" (valeur provisoire)" if statut != "FINAL" else "") + ".", "",
+               f"C'est {rang(r) if r == 1 else 'le ' + rang(r)} des {fr(d, False)} depuis {debut}.", ""]
+        if battus:
+            md += [f"🔴 **Record {battus[0][0]}** : l'ancien était de {nb(battus[0][1][0])} °C, le {fr(battus[0][1][1])}.", ""]
+        md += ["| Période | Température | Écart à la normale | Rang depuis " + str(debut) + " |", "|---|---|---|---|"]
+        for titre, deb in ((f"{MOIS[d.month - 1].capitalize()}, du 1er au {d.day}", d.replace(day=1)), (f"{d.year}, du 1er janvier au {fr(d, False)}", d.replace(month=1, day=1))):
+            m, a, k = moyenne(S, d, deb)
+            md.append(f"| {titre} | {nb(m)} °C | {nb(a, True)} °C | {rang(k)} |")
+        md += ["", "| Record à battre | Valeur | Date |", "|---|---|---|"]
+        md += [f"| {n.capitalize()} | {nb(m[0])} °C | {fr(m[1])} |" for n, m in rec] + [""]
+        B_ = []
+        for k in range(30):
+            j = d - dt.timedelta(k)
+            b = etude(S, j)[2]
+            if b:
+                B_.append(f"| {fr(j)} | {nb(S[j][0])} °C | {b[0][0].capitalize()} | {nb(b[0][1][0])} °C, {fr(b[0][1][1])} |")
+        md += [f"**Records des 30 derniers jours : {len(B_)}**", ""]
+        if B_:
+            md += ["| Jour | Valeur | Record | Ancien record |", "|---|---|---|---|"] + B_ + [""]
+        for j in sorted(S)[-400:]:
+            tout.append([fichier, j, S[j][0], S[j][1], S[j][2]])
+        print(nom, d, v, e, statut, "rang", r, "records 30 j", len(B_))
+    md += ["---", "", "Source : Copernicus Climate Change Service (C3S)/ECMWF, ERA5, [Climate Pulse](https://pulse.climate.copernicus.eu/). "
+           "Données disponibles avec environ deux jours de retard. Réalisation météopédagogie."]
+    with open("donnees/400_derniers_jours.csv", "w", newline="", encoding="utf-8") as f:
+        csv.writer(f).writerows([["serie", "date", "temperature", "ecart_1991_2020", "statut"]] + tout)
+    with open("README.md", "w", encoding="utf-8") as f:
+        f.write("\n".join(md) + "\n")
+
+
+if __name__ == "__main__":
+    main()
