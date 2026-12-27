@@ -91,13 +91,12 @@ def tracer_mois(T, an, titre, sous_titre, fichier, nb, note, source, seuil=None,
     bas = min(0, min(min(t[1], t[2]) for t in T))
     for m, e, r, ar, rang, partiel in T:
         ax.bar(m, e, width=.72, color="#f0a79f" if partiel else ROUGE, zorder=2)
-        if m == ANNEE:
-            ax.bar(m, e, width=.72, fc="none", ec=ENCRE, lw=2.5, zorder=3)
         ax.plot([m - .4, m + .4], [r, r], color=ENCRE, lw=3, zorder=4, solid_capstyle="butt")
         # année du record : au-dessus du trait, ou juste dessous et dans la barre quand il est battu
         battu = e > r > haut * .2
-        ax.text(m, r - haut * .02 if battu else max(e, r, 0) + haut * .02, str(ar), ha="center", va="top" if battu else "bottom", fontsize=14,
-                color="white" if battu and not partiel else ENCRE if battu else GRIS, zorder=5)
+        ax.text(m, r - haut * .02 if battu else max(e, r, 0) + haut * .02, f"{ar}\n{nb(r, True)}" if m == ANNEE else str(ar), ha="center", va="top" if battu else "bottom",
+                fontsize=17.5 if m == ANNEE else 14, fontweight="bold" if m == ANNEE else "normal", linespacing=1.25,
+                color="white" if battu and not partiel else ENCRE if battu or m == ANNEE else GRIS, zorder=5)
         dedans = e > haut * .2
         ax.text(m, haut * .03 if dedans else max(e, r, 0) + haut * .08, nb(e, True), ha="center", va="bottom", fontsize=17.5 if annee else 19, fontweight="bold",
                 color="white" if dedans and not partiel else ENCRE, zorder=5)
