@@ -4,6 +4,7 @@ import datetime as dt
 import io
 import os
 import time
+from decimal import ROUND_HALF_UP, Decimal
 
 import requests
 
@@ -17,6 +18,7 @@ def fr(d, annee=True):
 
 
 def nb(v, signe=False):
+    v = Decimal(str(round(v, 5))).quantize(Decimal("0.01"), ROUND_HALF_UP)
     return f"{v:{'+' if signe else ''}.2f}".replace(".", ",").replace("-", "−")
 
 
@@ -92,9 +94,9 @@ def main():
             b = etude(S, j)[2]
             if b:
                 B_.append(f"| {fr(j)} | {nb(S[j][0])} °C | {b[0][0].capitalize()} | {nb(b[0][1][0])} °C, {fr(b[0][1][1])} |")
-        md += [f"**Records des 30 derniers jours : {len(B_)}**", ""]
+        md += [f"**Jours records sur les 30 derniers : {len(B_)}**" + (" (les 10 plus récents ci-dessous)" if len(B_) > 10 else ""), ""]
         if B_:
-            md += ["| Jour | Valeur | Record | Ancien record |", "|---|---|---|---|"] + B_ + [""]
+            md += ["| Jour | Valeur | Record | Ancien record |", "|---|---|---|---|"] + B_[:10] + [""]
         for j in sorted(S)[-400:]:
             tout.append([fichier, j, S[j][0], S[j][1], S[j][2]])
         print(nom, d, v, e, statut, "rang", r, "records 30 j", len(B_))
