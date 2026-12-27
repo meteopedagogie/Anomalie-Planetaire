@@ -39,8 +39,9 @@ C'est le 2e plus chaud des 25 décembre depuis 1940.
 | Octobre | **+1,75 °C** | +0,90 °C | **le plus chaud** | +1,70 °C en 2023 |
 | Novembre | **+2,05 °C** | +1,16 °C | **le plus chaud** | +1,75 °C en 2023 |
 | Décembre (du 1er au 25) | **+1,83 °C** | +0,90 °C | **le plus chaud** | +1,74 °C en 2023 |
+| **Année 2026** (au 25 décembre) | **+1,58 °C** | +0,71 °C | 2e plus chaud | +1,60 °C en 2024 |
 
-Écart à 1850-1900 : estimation, avec les décalages mensuels de Copernicus. Un mois au-dessus de 1,5 °C ne signifie pas que l'accord de Paris est dépassé : son seuil porte sur une moyenne de long terme.
+Écart à 1850-1900 : estimation, avec les décalages mensuels de Copernicus, aussi pour la moyenne de l'année. Un mois au-dessus de 1,5 °C ne signifie pas que l'accord de Paris est dépassé : son seuil porte sur une moyenne de long terme.
 
 **Jours records sur les 30 derniers : 26** (les 10 plus récents ci-dessous)
 
