@@ -25,20 +25,22 @@ C'est le 2e plus chaud des 25 décembre depuis 1940.
 
 ![Anomalies mensuelles 2026](images/air_mois_2026.png)
 
-| Mois | Écart à la normale | Rang depuis 1940 | Record précédent |
-|---|---|---|---|
-| Janvier | **+0,51 °C** | 5e plus chaud | +0,79 °C en 2025 |
-| Février | **+0,54 °C** | 5e plus chaud | +0,81 °C en 2024 |
-| Mars | **+0,53 °C** | 4e plus chaud | +0,73 °C en 2024 |
-| Avril | **+0,52 °C** | 4e plus chaud | +0,67 °C en 2024 |
-| Mai | **+0,55 °C** | 2e plus chaud | +0,65 °C en 2024 |
-| Juin | **+0,56 °C** | 2e plus chaud | +0,68 °C en 2024 |
-| Juillet | **+0,67 °C** | 3e plus chaud | +0,72 °C en 2023 |
-| Août | **+0,85 °C** | **le plus chaud** | +0,71 °C en 2024 |
-| Septembre | **+0,82 °C** | 2e plus chaud | +0,93 °C en 2023 |
-| Octobre | **+0,90 °C** | **le plus chaud** | +0,85 °C en 2023 |
-| Novembre | **+1,16 °C** | **le plus chaud** | +0,86 °C en 2023 |
-| Décembre (du 1er au 25) | **+0,90 °C** | **le plus chaud** | +0,81 °C en 2023 |
+| Mois | Écart à 1850-1900 | Écart à 1991-2020 | Rang depuis 1940 | Record précédent |
+|---|---|---|---|---|
+| Janvier | **+1,47 °C** | +0,51 °C | 5e plus chaud | +1,75 °C en 2025 |
+| Février | **+1,49 °C** | +0,54 °C | 5e plus chaud | +1,76 °C en 2024 |
+| Mars | **+1,48 °C** | +0,53 °C | 4e plus chaud | +1,68 °C en 2024 |
+| Avril | **+1,43 °C** | +0,52 °C | 4e plus chaud | +1,58 °C en 2024 |
+| Mai | **+1,42 °C** | +0,55 °C | 2e plus chaud | +1,52 °C en 2024 |
+| Juin | **+1,39 °C** | +0,56 °C | 2e plus chaud | +1,50 °C en 2024 |
+| Juillet | **+1,47 °C** | +0,67 °C | 3e plus chaud | +1,52 °C en 2023 |
+| Août | **+1,65 °C** | +0,85 °C | **le plus chaud** | +1,51 °C en 2024 |
+| Septembre | **+1,63 °C** | +0,82 °C | 2e plus chaud | +1,74 °C en 2023 |
+| Octobre | **+1,75 °C** | +0,90 °C | **le plus chaud** | +1,70 °C en 2023 |
+| Novembre | **+2,05 °C** | +1,16 °C | **le plus chaud** | +1,75 °C en 2023 |
+| Décembre (du 1er au 25) | **+1,83 °C** | +0,90 °C | **le plus chaud** | +1,74 °C en 2023 |
+
+Écart à 1850-1900 : estimation, avec les décalages mensuels de Copernicus. Un mois au-dessus de 1,5 °C ne signifie pas que l'accord de Paris est dépassé : son seuil porte sur une moyenne de long terme.
 
 **Jours records sur les 30 derniers : 26** (les 10 plus récents ci-dessous)
 
@@ -77,6 +79,25 @@ C'est **le plus chaud** des 25 décembre depuis 1979.
 | Absolu | 21,11 °C | 24 août 2026 |
 | Pour un mois de décembre | 20,99 °C | 23 décembre 2026 |
 | Pour un 25 décembre | 20,84 °C | 25 décembre 2023 |
+
+### Anomalies par mois en 2026
+
+![Anomalies mensuelles 2026](images/oceans_mois_2026.png)
+
+| Mois | Écart à 1991-2020 | Rang depuis 1979 | Record précédent |
+|---|---|---|---|
+| Janvier | **+0,37 °C** | 4e plus chaud | +0,66 °C en 2024 |
+| Février | **+0,41 °C** | 3e plus chaud | +0,59 °C en 2024 |
+| Mars | **+0,44 °C** | 2e plus chaud | +0,54 °C en 2024 |
+| Avril | **+0,50 °C** | 2e plus chaud | +0,54 °C en 2024 |
+| Mai | **+0,49 °C** | 2e plus chaud | +0,53 °C en 2024 |
+| Juin | **+0,51 °C** | **le plus chaud** | +0,50 °C en 2024 |
+| Juillet | **+0,58 °C** | **le plus chaud** | +0,52 °C en 2023 |
+| Août | **+0,64 °C** | **le plus chaud** | +0,55 °C en 2023 |
+| Septembre | **+0,70 °C** | **le plus chaud** | +0,56 °C en 2023 |
+| Octobre | **+0,75 °C** | **le plus chaud** | +0,58 °C en 2023 |
+| Novembre | **+0,77 °C** | **le plus chaud** | +0,59 °C en 2023 |
+| Décembre (du 1er au 25) | **+0,79 °C** | **le plus chaud** | +0,60 °C en 2023 |
 
 **Jours records sur les 30 derniers : 30** (les 10 plus récents ci-dessous)
 
