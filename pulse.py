@@ -118,7 +118,7 @@ def rubrique_mois(S, court, titre_, zone, debut):
         pre = court == "air"
         D = [(m, e + PREINDUSTRIEL[m - 1], x + PREINDUSTRIEL[m - 1], a, k, p) for m, e, x, a, k, p in T] if pre else T
         ref = "l'ère préindustrielle (1850-1900)" if pre else "la normale 1991-2020"
-        tracer_mois(D, an, f"{titre_} : anomalies mensuelles en {an}", f"Écart moyen de chaque mois à {ref}, {zone}, records depuis {debut}", f"{court}_mois_{an}", nb, note,
+        tracer_mois(D, an, f"{titre_} : anomalies mensuelles en {an}", f"Écart moyen de chaque mois{' et de l’année' if pre else ''} à {ref}, {zone}, records depuis {debut}", f"{court}_mois_{an}", nb, note,
                     f"Source : C3S/ECMWF, ERA5 (Climate Pulse), données jusqu'au {fr(fin)}", 1.5 if pre else None,
                     ("an", *A[:5]) if pre else None)
         md += [f"### Anomalies par mois en {an}", "", f"![Anomalies mensuelles {an}](images/{court}_mois_{an}.png)", "",

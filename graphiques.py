@@ -99,7 +99,7 @@ def tracer_mois(T, an, titre, sous_titre, fichier, nb, note, source, seuil=None,
         ax.text(m, r - haut * .02 if battu else max(e, r, 0) + haut * .02, str(ar), ha="center", va="top" if battu else "bottom", fontsize=14,
                 color="white" if battu and not partiel else ENCRE if battu else GRIS, zorder=5)
         dedans = e > haut * .2
-        ax.text(m, haut * .03 if dedans else max(e, r, 0) + haut * .08, nb(e, True), ha="center", va="bottom", fontsize=19, fontweight="bold",
+        ax.text(m, haut * .03 if dedans else max(e, r, 0) + haut * .08, nb(e, True), ha="center", va="bottom", fontsize=17.5 if annee else 19, fontweight="bold",
                 color="white" if dedans and not partiel else ENCRE, zorder=5)
     ax.axhline(0, color=ENCRE, lw=1.5, zorder=3)
     if seuil:
