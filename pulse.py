@@ -104,7 +104,7 @@ def rubrique_mois(S, court, titre_, zone, debut):
         D = [(m, e + PREINDUSTRIEL[m - 1], x + PREINDUSTRIEL[m - 1], a, k, p) for m, e, x, a, k, p in T] if pre else T
         ref = "l'ère préindustrielle (1850-1900)" if pre else "la normale 1991-2020"
         tracer_mois(D, an, f"{titre_} : anomalies mensuelles en {an}", f"Écart moyen de chaque mois à {ref}, {zone}, records depuis {debut}", f"{court}_mois_{an}", nb, note,
-                    f"Source : C3S/ECMWF, ERA5 (Climate Pulse). Données jusqu'au {fr(fin)}.", 1.5 if pre else None)
+                    f"Source : C3S/ECMWF, ERA5 (Climate Pulse), données jusqu'au {fr(fin)}", 1.5 if pre else None)
         md += [f"### Anomalies par mois en {an}", "", f"![Anomalies mensuelles {an}](images/{court}_mois_{an}.png)", "",
                "| Mois | " + ("Écart à 1850-1900 | " if pre else "") + f"Écart à 1991-2020 | Rang depuis {debut} | Record précédent |", "|---|---|---|---|" + ("---|" if pre else "")]
         md += [f"| {MOIS[m - 1].capitalize()}{f' (du 1er au {fin.day})' if p else ''} | " + (f"**{nb(y, True)} °C** | {nb(e, True)} °C" if pre else f"**{nb(e, True)} °C**")
@@ -159,7 +159,7 @@ def main():
             tout.append([fichier, j, S[j][0], S[j][1], S[j][2]])
         print(nom, d, v, e, statut, "rang", r, "records 30 j", len(B_))
     md += ["---", "", "Source : Copernicus Climate Change Service (C3S)/ECMWF, ERA5, [Climate Pulse](https://pulse.climate.copernicus.eu/). "
-           "Données disponibles avec environ deux jours de retard. Réalisation météopédagogie."]
+           "Données disponibles avec environ deux jours de retard.", "", "**Réalisation : @MeteoPedagogie**"]
     os.makedirs("donnees", exist_ok=True)
     with open("donnees/400_derniers_jours.csv", "w", newline="", encoding="utf-8") as f:
         csv.writer(f).writerows([["serie", "date", "temperature", "ecart_1991_2020", "statut"]] + tout)

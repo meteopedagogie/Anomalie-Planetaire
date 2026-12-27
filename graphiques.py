@@ -16,6 +16,11 @@ MOIS = "janv. févr. mars avr. mai juin juil. août sept. oct. nov. déc.".split
 DEBUTS = [dt.date(2024, m, 1).timetuple().tm_yday for m in range(1, 13)]
 
 
+def signer(fig, source):
+    for y, t in ((.047, source), (.017, "Réalisation : @MeteoPedagogie")):
+        fig.text(.98, y, t, fontsize=14.5, fontweight="bold", color=ENCRE, ha="right")
+
+
 def x(d):
     return dt.date(2024, d.month, d.day).timetuple().tm_yday
 
@@ -69,8 +74,7 @@ def tracer(S, ecart, titre, sous_titre, fichier, nb, date_fr):
                      fontsize=16, labelcolor=ENCRE, handlelength=1.8, columnspacing=1.8)
     for q in leg.get_lines():
         q.set_linewidth(max(q.get_linewidth(), 2))
-    fig.text(.02, .025, f"Source : C3S/ECMWF, ERA5 (Climate Pulse). Données jusqu'au {date_fr(dernier)}.", fontsize=14, color=GRIS)
-    fig.text(.98, .025, "Réalisation météopédagogie", fontsize=14, fontweight="bold", color=ENCRE, ha="right")
+    signer(fig, f"Source : C3S/ECMWF, ERA5 (Climate Pulse), données jusqu'au {date_fr(dernier)}")
     os.makedirs("images", exist_ok=True)
     fig.savefig(f"images/{fichier}.png")
     plt.close(fig)
@@ -113,8 +117,7 @@ def tracer_mois(T, an, titre, sous_titre, fichier, nb, note, source, seuil=None)
     if seuil:
         h.append(Line2D([], [], color=AUTRES[0], lw=2.5, ls=(0, (4, 2.5)), label=f"{seuil:.1f} °C".replace(".", ",")))
     fig.legend(handles=h, loc="upper left", bbox_to_anchor=(.012, .872), ncols=4, frameon=False, fontsize=16, labelcolor=ENCRE, handlelength=1.6, columnspacing=1.8)
-    fig.text(.02, .025, source, fontsize=14, color=GRIS)
-    fig.text(.98, .025, "Réalisation météopédagogie", fontsize=14, fontweight="bold", color=ENCRE, ha="right")
+    signer(fig, source)
     os.makedirs("images", exist_ok=True)
     fig.savefig(f"images/{fichier}.png")
     plt.close(fig)
