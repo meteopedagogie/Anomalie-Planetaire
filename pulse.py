@@ -8,8 +8,10 @@ from decimal import ROUND_HALF_UP, Decimal
 
 import requests
 
+from graphiques import tracer
+
 B = "https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_"
-SERIES = [("Air, monde entier", "2t_global", "2t", 1940), ("Océans, 60°S-60°N", "sst_60S-60N_ocean", "sst", 1979)]
+SERIES = [("Air, monde entier", "2t_global", "2t", 1940, "air", "Température mondiale de l'air", "à 2 mètres, monde entier"), ("Océans, 60°S-60°N", "sst_60S-60N_ocean", "sst", 1979, "oceans", "Température de surface des océans", "de 60°S à 60°N")]
 MOIS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
 
 
@@ -72,7 +74,7 @@ def moyenne(S, d, debut):
 
 def main():
     md, tout = ["# Température de la planète", ""], []
-    for nom, fichier, col, debut in SERIES:
+    for nom, fichier, col, debut, court, titre_, zone in SERIES:
         S = lire(fichier, col, debut)
         d = max(S)
         v, e, statut = S[d]
@@ -82,6 +84,9 @@ def main():
                f"C'est {rang(r) if r == 1 else 'le ' + rang(r)} des {fr(d, False)} depuis {debut}.", ""]
         if battus:
             md += [f"🔴 **Record {battus[0][0]}** : l'ancien était de {nb(battus[0][1][0])} °C, le {fr(battus[0][1][1])}.", ""]
+        tracer(S, False, titre_ + " en {an}", f"Moyenne quotidienne {zone}, comparée aux années précédentes depuis {debut}", f"{court}_temperature", nb, fr)
+        tracer(S, True, titre_ + " en {an} : écart à la normale", f"Écart quotidien à la moyenne 1991-2020 du même jour, {zone}, depuis {debut}", f"{court}_ecart", nb, fr)
+        md += [f"![{titre_}](images/{court}_temperature.png)", "", f"![{titre_} : écart à la normale](images/{court}_ecart.png)", ""]
         md += ["| Période | Température | Écart à la normale | Rang depuis " + str(debut) + " |", "|---|---|---|---|"]
         for titre, deb in ((f"{MOIS[d.month - 1].capitalize()}, du 1er au {d.day}", d.replace(day=1)), (f"{d.year}, du 1er janvier au {fr(d, False)}", d.replace(month=1, day=1))):
             m, a, k = moyenne(S, d, deb)

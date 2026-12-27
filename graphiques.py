@@ -1,0 +1,76 @@
+"""Deux graphiques par série : températures de l'année et écarts à la normale, comparés à toutes les années précédentes."""
+import datetime as dt
+import os
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib import font_manager as fm
+
+for q in ("Regular", "Bold"):
+    fm.fontManager.addfont(f"polices/Inter-{q}.otf")
+plt.rcParams["font.family"] = "Inter"
+ENCRE, GRIS, ROUGE = "#1b2733", "#5b6773", "#d5301f"
+AUTRES = ("#1f5fa8", "#e08a00")
+MOIS = "janv. févr. mars avr. mai juin juil. août sept. oct. nov. déc.".split()
+DEBUTS = [dt.date(2024, m, 1).timetuple().tm_yday for m in range(1, 13)]
+
+
+def x(d):
+    return dt.date(2024, d.month, d.day).timetuple().tm_yday
+
+
+def tracer(S, ecart, titre, sous_titre, fichier, nb, date_fr):
+    dernier = max(S)
+    an, k = dernier.year, 1 if ecart else 0
+    annees = range(min(S).year, an)
+    moy = {a: sum(S[j][0] for j in S if j.year == a) for a in annees}
+    nbj = {a: sum(1 for j in S if j.year == a) for a in annees}
+    chaudes = sorted(annees, key=lambda a: -moy[a] / nbj[a])[:2]
+    L = {a: [] for a in [*annees, an]}
+    for j in sorted(S):
+        L[j.year].append((x(j), S[j][k]))
+    fig = plt.figure(figsize=(16, 9), dpi=120, facecolor="white")
+    ax = fig.add_axes([.065, .125, .915, .665])
+    for n, a in enumerate(a for a in annees if a not in chaudes):
+        ax.plot(*zip(*L[a]), color="#c3cad1", lw=.7, zorder=1, label=f"{min(S).year}-{an - 1}, chaque année" if n == 0 else None)
+    if ecart:
+        ax.axhline(0, color=ENCRE, lw=1.8, ls=(0, (5, 3)), zorder=3, label="Normale 1991-2020")
+    else:
+        N = {}
+        for j in sorted(S)[-731:]:
+            N[x(j)] = S[j][0] - S[j][1]
+        ax.plot(*zip(*sorted(N.items())), color=ENCRE, lw=1.8, ls=(0, (5, 3)), zorder=3, label="Normale 1991-2020")
+    for a, c in zip(sorted(chaudes, reverse=True), AUTRES):
+        ax.plot(*zip(*L[a]), color=c, lw=2, zorder=4, label=str(a))
+    ax.plot(*zip(*L[an]), color=ROUGE, lw=3.6, zorder=6, label=str(an), solid_capstyle="round")
+    X, Y = L[an][-1]
+    ax.plot([X], [Y], "o", ms=12, color=ROUGE, mec="white", mew=2, zorder=7)
+    ax.annotate(f"{date_fr(dernier, False)}\n{nb(Y, bool(ecart))} °C", (X, Y), xytext=(14, 0), textcoords="offset points", va="center",
+                fontsize=17, fontweight="bold", color=ENCRE, linespacing=1.3, zorder=8, bbox=dict(fc="white", ec="none", alpha=.85, pad=2))
+    ax.set_xlim(1, 408)
+    ax.set_xticks(DEBUTS + [367], [])
+    ax.set_xticks([d + 15 for d in DEBUTS], MOIS, minor=True, fontsize=16, color=GRIS)
+    ax.tick_params(axis="x", which="both", length=0, pad=8)
+    ax.tick_params(axis="y", length=0, labelsize=16, labelcolor=GRIS, pad=8)
+    pas = ax.get_yticks()
+    dec = 1 if abs(pas[1] - pas[0]) < .95 else 0
+    ax.yaxis.set_major_formatter(lambda v, _: (f"{v:+.{dec}f}" if ecart and abs(v) > 1e-9 else f"{abs(v) if abs(v) < 1e-9 else v:.{dec}f}").replace(".", ",").replace("-", "−") + " °C")
+    ax.grid(axis="y", color="#e6eaee", lw=1)
+    ax.set_axisbelow(True)
+    for c in ("top", "right", "left"):
+        ax.spines[c].set_visible(False)
+    ax.spines["bottom"].set_color("#c3cad1")
+    fig.text(.02, .935, titre.format(an=an), fontsize=31, fontweight="bold", color=ENCRE)
+    fig.text(.02, .89, sous_titre, fontsize=18, color=GRIS)
+    h, l = ax.get_legend_handles_labels()
+    ordre = sorted(range(len(l)), key=lambda i: (l[i] != str(an), not l[i].isdigit(), l[i].startswith("Normale") is False, l[i]))
+    leg = fig.legend([h[i] for i in ordre], [l[i] for i in ordre], loc="upper left", bbox_to_anchor=(.012, .872), ncols=5, frameon=False,
+                     fontsize=16, labelcolor=ENCRE, handlelength=1.8, columnspacing=1.8)
+    for q in leg.get_lines():
+        q.set_linewidth(max(q.get_linewidth(), 2))
+    fig.text(.02, .025, f"Source : C3S/ECMWF, ERA5 (Climate Pulse). Données jusqu'au {date_fr(dernier)}.", fontsize=14, color=GRIS)
+    fig.text(.98, .025, "Réalisation météopédagogie", fontsize=14, fontweight="bold", color=ENCRE, ha="right")
+    os.makedirs("images", exist_ok=True)
+    fig.savefig(f"images/{fichier}.png")
+    plt.close(fig)
