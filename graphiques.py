@@ -74,3 +74,42 @@ def tracer(S, ecart, titre, sous_titre, fichier, nb, date_fr):
     os.makedirs("images", exist_ok=True)
     fig.savefig(f"images/{fichier}.png")
     plt.close(fig)
+
+
+def tracer_mois(T, an, titre, sous_titre, fichier, nb, note, source):
+    """T : [(mois 1-12, écart, record précédent, année du record, rang, partiel)]"""
+    fig = plt.figure(figsize=(16, 9), dpi=120, facecolor="white")
+    ax = fig.add_axes([.065, .125, .915, .665])
+    haut = max(max(t[1], t[2]) for t in T)
+    bas = min(0, min(min(t[1], t[2]) for t in T))
+    for m, e, r, ar, rang, partiel in T:
+        ax.bar(m, e, width=.62, color="#f0a79f" if partiel else ROUGE, zorder=2)
+        ax.plot([m - .4, m + .4], [r, r], color=ENCRE, lw=3, zorder=4, solid_capstyle="butt")
+        ax.text(m, max(e, r, 0) + haut * .025, str(ar), ha="center", va="bottom", fontsize=14, color=GRIS, zorder=5)
+        # la valeur reste dans la barre, sous le trait du record s'il la coupe
+        y = min(e, r) if 0 < e - r < haut * .1 else e
+        dedans = e > haut * .2
+        ax.text(m, y - haut * .025 if dedans else max(e, 0) + haut * .09, nb(e, True), ha="center", va="top" if dedans else "bottom", fontsize=19, fontweight="bold",
+                color="white" if dedans and not partiel else ENCRE, zorder=5)
+    ax.axhline(0, color=ENCRE, lw=1.5, zorder=3)
+    ax.set_xlim(.4, 12.6)
+    ax.set_ylim(bas * 1.15, haut * 1.12)
+    ax.set_xticks(range(1, 13), MOIS, fontsize=17, color=GRIS)
+    ax.tick_params(length=0, pad=8)
+    ax.tick_params(axis="y", labelsize=16, labelcolor=GRIS)
+    ax.yaxis.set_major_formatter(lambda v, _: ("0" if abs(v) < 1e-9 else f"{v:+.1f}").replace(".", ",").replace("-", "−") + " °C")
+    ax.grid(axis="y", color="#e6eaee", lw=1)
+    ax.set_axisbelow(True)
+    for c in ("top", "right", "left", "bottom"):
+        ax.spines[c].set_visible(False)
+    fig.text(.02, .935, titre, fontsize=31, fontweight="bold", color=ENCRE)
+    fig.text(.02, .89, sous_titre, fontsize=18, color=GRIS)
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
+    h = [Patch(color=ROUGE, label=str(an))] + ([Patch(color="#f0a79f", label=note)] if note else []) + [Line2D([], [], color=ENCRE, lw=3, label=f"Record du mois avant {an}, avec son année")]
+    fig.legend(handles=h, loc="upper left", bbox_to_anchor=(.012, .872), ncols=3, frameon=False, fontsize=16, labelcolor=ENCRE, handlelength=1.6, columnspacing=1.8)
+    fig.text(.02, .025, source, fontsize=14, color=GRIS)
+    fig.text(.98, .025, "Réalisation météopédagogie", fontsize=14, fontweight="bold", color=ENCRE, ha="right")
+    os.makedirs("images", exist_ok=True)
+    fig.savefig(f"images/{fichier}.png")
+    plt.close(fig)

@@ -8,7 +8,7 @@ from decimal import ROUND_HALF_UP, Decimal
 
 import requests
 
-from graphiques import tracer
+from graphiques import tracer, tracer_mois
 
 B = "https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_"
 SERIES = [("Air, monde entier", "2t_global", "2t", 1940, "air", "Température mondiale de l'air", "à 2 mètres, monde entier"), ("Océans, 60°S-60°N", "sst_60S-60N_ocean", "sst", 1979, "oceans", "Température de surface des océans", "de 60°S à 60°N")]
@@ -72,6 +72,45 @@ def moyenne(S, d, debut):
     return M[d.year], sum(e) / len(e), 1 + sum(m > M[d.year] for m in M.values())
 
 
+def mensuel(S, an):
+    """[(mois, écart moyen, record précédent, année du record, rang, partiel)] ; un mois en cours est comparé aux mêmes jours des autres années."""
+    d, T = max(S), []
+    for m in range(1, 13):
+        J = [j for j in S if j.year == an and j.month == m]
+        if not J:
+            continue
+        fin = max(J).day
+        partiel = (max(J) + dt.timedelta(1)).month == m
+        E = {}
+        for j, v in S.items():
+            if j.month == m and j.year <= an and (not partiel or j.day <= fin):
+                E.setdefault(j.year, []).append(v[1])
+        E = {a: sum(z) / len(z) for a, z in E.items()}
+        ar = max((a for a in E if a < an), key=E.get)
+        T.append((m, E[an], E[ar], ar, 1 + sum(x > E[an] for x in E.values()), partiel))
+    return T
+
+
+def rubrique_mois(S, court, titre_, zone, debut):
+    d, md, M = max(S), [], {}
+    for an in ([d.year, d.year - 1] if d.month == 1 else [d.year]):
+        T = mensuel(S, an)
+        fin = max(j for j in S if j.year == an)
+        note = f"Mois en cours, du 1er au {fin.day}" if T[-1][5] else ""
+        tracer_mois(T, an, f"{titre_} : anomalies mensuelles en {an}", f"Écart moyen de chaque mois à la normale 1991-2020, {zone}, depuis {debut}", f"{court}_mois_{an}", nb, note,
+                    f"Source : C3S/ECMWF, ERA5 (Climate Pulse). Données jusqu'au {fr(fin)}.")
+        md += [f"### Anomalies par mois en {an}", "", f"![Anomalies mensuelles {an}](images/{court}_mois_{an}.png)", "",
+               f"| Mois | Écart à la normale | Rang depuis {debut} | Record précédent |", "|---|---|---|---|"]
+        md += [f"| {MOIS[m - 1].capitalize()}{f' (du 1er au {fin.day})' if p else ''} | **{nb(e, True)} °C** | {rang(k)} | {nb(x, True)} °C en {a} |" for m, e, x, a, k, p in T] + [""]
+    L = [[a, *(f"{v:.3f}" if v is not None else "" for v in
+               (lambda z: [sum(z[m]) / len(z[m]) if m in z else None for m in range(1, 13)])({m: [v[1] for j, v in S.items() if j.year == a and j.month == m] for m in range(1, 13) if any(j.year == a and j.month == m for j in S)}))]
+         for a in range(debut, d.year + 1)]
+    os.makedirs("donnees", exist_ok=True)
+    with open(f"donnees/{court}_anomalies_mensuelles.csv", "w", newline="", encoding="utf-8") as f:
+        csv.writer(f).writerows([["annee"] + MOIS] + L)
+    return md
+
+
 def main():
     md, tout = ["# Température de la planète", ""], []
     for nom, fichier, col, debut, court, titre_, zone in SERIES:
@@ -93,6 +132,8 @@ def main():
             md.append(f"| {titre} | {nb(m)} °C | {nb(a, True)} °C | {rang(k)} |")
         md += ["", "| Record à battre | Valeur | Date |", "|---|---|---|"]
         md += [f"| {n.capitalize()} | {nb(m[0])} °C | {fr(m[1])} |" for n, m in rec] + [""]
+        if court == "air":
+            md += rubrique_mois(S, court, titre_, zone, debut)
         B_ = []
         for k in range(30):
             j = d - dt.timedelta(k)
