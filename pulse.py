@@ -15,6 +15,7 @@ SERIES = [("Air, monde entier", "2t_global", "2t", 1940, "air", "Température mo
 # Écart entre 1850-1900 et 1991-2020, mois par mois (°C) : différence des deux anomalies publiées dans les bulletins mensuels de Copernicus.
 # Février et juin sont précisés au millième pour retomber sur les valeurs publiées après arrondi.
 PREINDUSTRIEL = [.96, .957, .95, .91, .87, .828, .80, .80, .81, .85, .89, .93]
+PREINDUSTRIEL_AN = .88   # valeur annuelle officielle
 MOIS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
 
 
@@ -94,22 +95,40 @@ def mensuel(S, an):
     return T
 
 
+def annuel(S, an):
+    """(écart moyen de l'année, record annuel précédent, son année, rang, partiel) ; le rang d'une année en cours compare les mêmes jours, le record porte sur l'année entière."""
+    fin = max(j for j in S if j.year == an)
+    E, P = {}, {}
+    for j, v in S.items():
+        if j.year <= an:
+            E.setdefault(j.year, []).append(v[1])
+            if (j.month, j.day) <= (fin.month, fin.day):
+                P.setdefault(j.year, []).append(v[1])
+    E, P = ({a: sum(z) / len(z) for a, z in d.items()} for d in (E, P))
+    ar = max((a for a in E if a < an), key=E.get)
+    return E[an], E[ar], ar, 1 + sum(x > P[an] for x in P.values()), fin != dt.date(an, 12, 31)
+
+
 def rubrique_mois(S, court, titre_, zone, debut):
     d, md, M = max(S), [], {}
     for an in ([d.year, d.year - 1] if d.month == 1 else [d.year]):
         T = mensuel(S, an)
         fin = max(j for j in S if j.year == an)
-        note = f"Mois en cours, du 1er au {fin.day}" if T[-1][5] else ""
+        A = annuel(S, an)
+        note = f"En cours, jusqu'au {fr(fin, False)}" if A[4] else ""
         pre = court == "air"
         D = [(m, e + PREINDUSTRIEL[m - 1], x + PREINDUSTRIEL[m - 1], a, k, p) for m, e, x, a, k, p in T] if pre else T
         ref = "l'ère préindustrielle (1850-1900)" if pre else "la normale 1991-2020"
         tracer_mois(D, an, f"{titre_} : anomalies mensuelles en {an}", f"Écart moyen de chaque mois à {ref}, {zone}, records depuis {debut}", f"{court}_mois_{an}", nb, note,
-                    f"Source : C3S/ECMWF, ERA5 (Climate Pulse), données jusqu'au {fr(fin)}", 1.5 if pre else None)
+                    f"Source : C3S/ECMWF, ERA5 (Climate Pulse), données jusqu'au {fr(fin)}", 1.5 if pre else None,
+                    ("an", A[0] + PREINDUSTRIEL_AN, A[1] + PREINDUSTRIEL_AN, *A[2:]) if pre else None)
         md += [f"### Anomalies par mois en {an}", "", f"![Anomalies mensuelles {an}](images/{court}_mois_{an}.png)", "",
                "| Mois | " + ("Écart à 1850-1900 | " if pre else "") + f"Écart à 1991-2020 | Rang depuis {debut} | Record précédent |", "|---|---|---|---|" + ("---|" if pre else "")]
         md += [f"| {MOIS[m - 1].capitalize()}{f' (du 1er au {fin.day})' if p else ''} | " + (f"**{nb(y, True)} °C** | {nb(e, True)} °C" if pre else f"**{nb(e, True)} °C**")
                + f" | {rang(k)} | {nb(z, True)} °C en {a} |" for (m, e, x, a, k, p), (_, y, z, *_r) in zip(T, D)] + [""]
         if pre:
+            md[-1:] = [f"| **Année {an}**{f' (au {fr(fin, False)})' if A[4] else ''} | **{nb(A[0] + PREINDUSTRIEL_AN, True)} °C** | {nb(A[0], True)} °C | {rang(A[3])} | "
+                       f"{nb(A[1] + PREINDUSTRIEL_AN, True)} °C en {A[2]} |", ""]
             md += ["Écart à 1850-1900 : estimation, avec les décalages mensuels de Copernicus. Un mois au-dessus de 1,5 °C ne signifie pas que l'accord de Paris est dépassé : "
                    "son seuil porte sur une moyenne de long terme.", ""]
     L = [[a, *(f"{v:.3f}" if v is not None else "" for v in
