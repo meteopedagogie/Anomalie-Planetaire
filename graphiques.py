@@ -83,13 +83,14 @@ def tracer_mois(T, an, titre, sous_titre, fichier, nb, note, source):
     haut = max(max(t[1], t[2]) for t in T)
     bas = min(0, min(min(t[1], t[2]) for t in T))
     for m, e, r, ar, rang, partiel in T:
-        ax.bar(m, e, width=.62, color="#f0a79f" if partiel else ROUGE, zorder=2)
+        ax.bar(m, e, width=.72, color="#f0a79f" if partiel else ROUGE, zorder=2)
         ax.plot([m - .4, m + .4], [r, r], color=ENCRE, lw=3, zorder=4, solid_capstyle="butt")
-        ax.text(m, max(e, r, 0) + haut * .025, str(ar), ha="center", va="bottom", fontsize=14, color=GRIS, zorder=5)
-        # la valeur reste dans la barre, sous le trait du record s'il la coupe
-        y = min(e, r) if 0 < e - r < haut * .1 else e
+        # année du record : au-dessus du trait, ou juste dessous et dans la barre quand il est battu
+        battu = e > r > haut * .2
+        ax.text(m, r - haut * .02 if battu else max(e, r, 0) + haut * .02, str(ar), ha="center", va="top" if battu else "bottom", fontsize=14,
+                color="white" if battu and not partiel else ENCRE if battu else GRIS, zorder=5)
         dedans = e > haut * .2
-        ax.text(m, y - haut * .025 if dedans else max(e, 0) + haut * .09, nb(e, True), ha="center", va="top" if dedans else "bottom", fontsize=19, fontweight="bold",
+        ax.text(m, haut * .03 if dedans else max(e, r, 0) + haut * .08, nb(e, True), ha="center", va="bottom", fontsize=19, fontweight="bold",
                 color="white" if dedans and not partiel else ENCRE, zorder=5)
     ax.axhline(0, color=ENCRE, lw=1.5, zorder=3)
     ax.set_xlim(.4, 12.6)
