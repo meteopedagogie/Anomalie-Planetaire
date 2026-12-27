@@ -2,6 +2,7 @@
 import csv
 import datetime as dt
 import io
+import os
 import time
 
 import requests
@@ -99,6 +100,7 @@ def main():
         print(nom, d, v, e, statut, "rang", r, "records 30 j", len(B_))
     md += ["---", "", "Source : Copernicus Climate Change Service (C3S)/ECMWF, ERA5, [Climate Pulse](https://pulse.climate.copernicus.eu/). "
            "Données disponibles avec environ deux jours de retard. Réalisation météopédagogie."]
+    os.makedirs("donnees", exist_ok=True)
     with open("donnees/400_derniers_jours.csv", "w", newline="", encoding="utf-8") as f:
         csv.writer(f).writerows([["serie", "date", "temperature", "ecart_1991_2020", "statut"]] + tout)
     with open("README.md", "w", encoding="utf-8") as f:
