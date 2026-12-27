@@ -116,4 +116,6 @@ C'est **le plus chaud** des 25 décembre depuis 1979.
 
 ---
 
-Source : Copernicus Climate Change Service (C3S)/ECMWF, ERA5, [Climate Pulse](https://pulse.climate.copernicus.eu/). Données disponibles avec environ deux jours de retard. Réalisation météopédagogie.
+Source : Copernicus Climate Change Service (C3S)/ECMWF, ERA5, [Climate Pulse](https://pulse.climate.copernicus.eu/). Données disponibles avec environ deux jours de retard.
+
+**Réalisation : @MeteoPedagogie**
