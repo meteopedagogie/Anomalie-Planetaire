@@ -6,6 +6,10 @@
 
 C'est le 2e plus chaud des 25 décembre depuis 1940.
 
+![Température mondiale de l'air](images/air_temperature.png)
+
+![Température mondiale de l'air : écart à la normale](images/air_ecart.png)
+
 | Période | Température | Écart à la normale | Rang depuis 1940 |
 |---|---|---|---|
 | Décembre, du 1er au 25 | 13,60 °C | +0,90 °C | **le plus chaud** |
@@ -39,6 +43,10 @@ C'est le 2e plus chaud des 25 décembre depuis 1940.
 C'est **le plus chaud** des 25 décembre depuis 1979.
 
 🔴 **Record pour un 25 décembre** : l'ancien était de 20,84 °C, le 25 décembre 2023.
+
+![Température de surface des océans](images/oceans_temperature.png)
+
+![Température de surface des océans : écart à la normale](images/oceans_ecart.png)
 
 | Période | Température | Écart à la normale | Rang depuis 1979 |
 |---|---|---|---|
