@@ -177,6 +177,12 @@ def main():
         tracer(S, False, titre_ + " en {an}", f"Moyenne quotidienne {zone}, comparée aux années précédentes depuis {debut}", f"{court}_temperature", nb, fr, ligne)
         tracer(S, True, titre_ + (" en {an} : écart à l'ère préindustrielle" if pre else " en {an} : écart à la normale"), f"Écart quotidien à la moyenne {'1850-1900' if pre else '1991-2020'} du même jour, {zone}, depuis {debut}", f"{court}_ecart", nb, fr, ligne)
         md += [f"![{titre_}](images/{court}_temperature.png)", "", f"![{titre_} : écart {ref}](images/{court}_ecart.png)", ""]
+        if pre:
+            try:  # une panne des prévisions ne doit pas bloquer le reste de la page
+                from simulation import rubrique
+                md += rubrique(S, nb, fr, rang, MOIS)
+            except Exception as x:
+                print(f"::warning::Simulation non publiée : {x!r}")
         md += ["| Période | Température | " + colonne + " | " + ("Écart à 1991-2020 | " if pre else "") + "Rang depuis " + str(debut) + " |", "|---|---|---|---|" + ("---|" if pre else "")]
         for titre, deb in ((f"{MOIS[d.month - 1].capitalize()}, du 1er au {d.day}", d.replace(day=1)), (f"{d.year}, du 1er janvier au {fr(d, False)}", d.replace(month=1, day=1))):
             m, a, k = moyenne(S, d, deb)

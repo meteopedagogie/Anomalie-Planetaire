@@ -127,3 +127,74 @@ def tracer_mois(T, an, titre, sous_titre, fichier, nb, note, source, seuil=None,
     os.makedirs("images", exist_ok=True)
     fig.savefig(f"images/{fichier}.png")
     plt.close(fig)
+
+
+def _cadre(titre, sous_titre, source, gauche=.065):
+    fig = plt.figure(figsize=(16, 9), dpi=120, facecolor="white")
+    ax = fig.add_axes([gauche, .125, .98 - gauche, .665])
+    for c in ("top", "right", "left"):
+        ax.spines[c].set_visible(False)
+    ax.spines["bottom"].set_color("#c3cad1")
+    ax.set_axisbelow(True)
+    ax.tick_params(length=0, pad=8, labelsize=16, labelcolor=GRIS)
+    fig.text(.02, .935, titre, fontsize=31, fontweight="bold", color=ENCRE)
+    fig.text(.02, .89, sous_titre, fontsize=18, color=GRIS)
+    signer(fig, source)
+    return fig, ax
+
+
+def _degres(dec, signe):
+    return lambda v, _: ("0" if signe and abs(v) < 1e-9 else f"{v:{'+' if signe else ''}.{dec}f}").replace(".", ",").replace("-", "−") + " °C"
+
+
+def tracer_simulation(obs, sim, record, ecart, titre, sous_titre, fichier, nb, date_fr, source):
+    """obs : [(date, valeur)] ; sim : [(date, valeur, marge)] ; record : [(date, valeur)]"""
+    fig, ax = _cadre(titre, sous_titre, source)
+    ax.plot(*zip(*record), color=AUTRES[0], lw=2, zorder=3, label="Record précédent de chaque jour")
+    D, V = [obs[-1][0]] + [s[0] for s in sim], [obs[-1][1]] + [s[1] for s in sim]
+    G = [0] + [s[2] for s in sim]
+    ax.fill_between(D, [v - g for v, g in zip(V, G)], [v + g for v, g in zip(V, G)], color=ROUGE, alpha=.16, lw=0, zorder=2, label="Marge d'erreur")
+    ax.plot(D, V, color=ROUGE, lw=3.2, ls=(0, (2.2, 1.2)), zorder=5, label="Simulation")
+    ax.plot(*zip(*obs), color=ROUGE, lw=3.6, zorder=6, label="Mesuré", solid_capstyle="round")
+    ax.plot(*obs[-1], "o", ms=12, color=ROUGE, mec="white", mew=2, zorder=7)
+    ax.annotate(f"{date_fr(obs[-1][0], False)}\n{nb(obs[-1][1], ecart)} °C", obs[-1], xytext=(-6, 22), textcoords="offset points", ha="right", va="bottom",
+                fontsize=17, fontweight="bold", color=ENCRE, linespacing=1.3, zorder=8)
+    ax.annotate(f"{date_fr(sim[-1][0], False)}\n{nb(sim[-1][1], ecart)} °C", (sim[-1][0], sim[-1][1]), xytext=(12, 0), textcoords="offset points", va="center",
+                fontsize=17, fontweight="bold", color=ENCRE, linespacing=1.3, zorder=8)
+    ax.set_xlim(obs[0][0], sim[-1][0] + dt.timedelta(5))
+    T = [d for d, *_ in obs + sim if d.day in (1, 10, 20)]
+    ax.set_xticks(T, [date_fr(d, False) for d in T])
+    bas, haut = ax.get_ylim()
+    ax.set_ylim(bas, haut + (haut - bas) * .08)
+    pas = ax.get_yticks()
+    ax.yaxis.set_major_formatter(_degres(1 if abs(round((pas[1] - pas[0]) * 10) - (pas[1] - pas[0]) * 10) < 1e-6 else 2, ecart))
+    ax.grid(axis="y", color="#e6eaee", lw=1)
+    h, l = ax.get_legend_handles_labels()
+    o = [l.index(q) for q in ("Mesuré", "Simulation", "Marge d'erreur", "Record précédent de chaque jour")]
+    fig.legend([h[i] for i in o], [l[i] for i in o], loc="upper left", bbox_to_anchor=(.012, .872), ncols=4, frameon=False, fontsize=16, labelcolor=ENCRE, handlelength=2.2, columnspacing=1.8)
+    fig.savefig(f"images/{fichier}.png")
+    plt.close(fig)
+
+
+def tracer_fin_de_mois(e, marge, an, passe, titre, sous_titre, nb, source):
+    """e : écart attendu ; passe : [(écart, année)] les plus chauds"""
+    fig, ax = _cadre(titre, sous_titre, source, .17)
+    L = sorted([(v, str(a), False) for v, a in passe] + [(e, f"{an} (attendu)", True)])
+    for i, (v, n, est) in enumerate(L):
+        c = ROUGE if est else "#7d8894"
+        if est:
+            ax.plot([v - marge, v + marge], [i, i], color=c, lw=18, alpha=.25, solid_capstyle="butt")
+        ax.plot(v, i, "o", ms=20 if est else 15, color=c, mec="white", mew=2, zorder=5)
+        ax.annotate(f"{nb(v, True)} °C", (v, i), xytext=(0, 17), textcoords="offset points", ha="center", fontsize=22 if est else 17, fontweight="bold",
+                    color=c if est else ENCRE, bbox=dict(fc="white", ec="none", pad=1.5), zorder=4)
+    bas, haut = min(L[0][0], e - marge), max(L[-1][0], e + marge)
+    ax.set_xlim(bas - .06, haut + .06)
+    ax.set_ylim(-.6, len(L) - .3)
+    pas = ax.get_xticks()
+    ax.xaxis.set_major_formatter(_degres(1 if abs(round((pas[1] - pas[0]) * 10) - (pas[1] - pas[0]) * 10) < 1e-6 else 2, True))
+    ax.grid(axis="x", color="#e6eaee", lw=1)
+    ax.set_yticks(range(len(L)), [n for _, n, _ in L])
+    for q, (_, _, est) in zip(ax.get_yticklabels(), L):
+        q.set(fontsize=18, color=ROUGE if est else ENCRE, fontweight="bold" if est else "normal")
+    fig.savefig("images/air_fin_de_mois.png")
+    plt.close(fig)
