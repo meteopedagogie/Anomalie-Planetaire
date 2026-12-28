@@ -2,7 +2,7 @@
 
 ## Air, monde entier : 26 décembre 2026
 
-**13,57 °C**, soit **+1,03 °C** par rapport à la normale 1991-2020 (valeur provisoire).
+**13,57 °C**, soit **+1,98 °C** par rapport à l'ère préindustrielle (1850-1900) (valeur provisoire).
 
 C'est **le plus chaud** des 26 décembre depuis 1940.
 
@@ -10,12 +10,12 @@ C'est **le plus chaud** des 26 décembre depuis 1940.
 
 ![Température mondiale de l'air](images/air_temperature.png)
 
-![Température mondiale de l'air : écart à la normale](images/air_ecart.png)
+![Température mondiale de l'air : écart à l'ère préindustrielle (1850-1900)](images/air_ecart.png)
 
-| Période | Température | Écart à la normale | Rang depuis 1940 |
+| Période | Température | Écart à 1850-1900 | Rang depuis 1940 |
 |---|---|---|---|
-| Décembre, du 1er au 26 | 13,60 °C | +0,90 °C | **le plus chaud** |
-| 2026, du 1er janvier au 26 décembre | 15,11 °C | +0,71 °C | 2e plus chaud |
+| Décembre, du 1er au 26 | 13,60 °C | +1,83 °C | **le plus chaud** |
+| 2026, du 1er janvier au 26 décembre | 15,11 °C | +1,59 °C | 2e plus chaud |
 
 | Record à battre | Valeur | Date |
 |---|---|---|
@@ -27,23 +27,23 @@ C'est **le plus chaud** des 26 décembre depuis 1940.
 
 ![Anomalies mensuelles 2026](images/air_mois_2026.png)
 
-| Mois | Écart à 1850-1900 | Écart à 1991-2020 | Rang depuis 1940 | Record précédent |
-|---|---|---|---|---|
-| Janvier | **+1,47 °C** | +0,51 °C | 5e plus chaud | +1,75 °C en 2025 |
-| Février | **+1,49 °C** | +0,54 °C | 5e plus chaud | +1,76 °C en 2024 |
-| Mars | **+1,48 °C** | +0,53 °C | 4e plus chaud | +1,68 °C en 2024 |
-| Avril | **+1,43 °C** | +0,52 °C | 4e plus chaud | +1,58 °C en 2024 |
-| Mai | **+1,42 °C** | +0,55 °C | 2e plus chaud | +1,52 °C en 2024 |
-| Juin | **+1,39 °C** | +0,56 °C | 2e plus chaud | +1,50 °C en 2024 |
-| Juillet | **+1,47 °C** | +0,67 °C | 3e plus chaud | +1,52 °C en 2023 |
-| Août | **+1,65 °C** | +0,85 °C | **le plus chaud** | +1,51 °C en 2024 |
-| Septembre | **+1,63 °C** | +0,82 °C | 2e plus chaud | +1,74 °C en 2023 |
-| Octobre | **+1,75 °C** | +0,90 °C | **le plus chaud** | +1,70 °C en 2023 |
-| Novembre | **+2,05 °C** | +1,16 °C | **le plus chaud** | +1,75 °C en 2023 |
-| Décembre (du 1er au 26) | **+1,83 °C** | +0,90 °C | **le plus chaud** | +1,75 °C en 2023 |
-| **Année 2026** (au 26 décembre) | **+1,59 °C** | +0,71 °C | 2e plus chaud | +1,60 °C en 2024 |
+| Mois | Écart à 1850-1900 | Rang depuis 1940 | Record précédent |
+|---|---|---|---|
+| Janvier | **+1,47 °C** | 5e plus chaud | +1,75 °C en 2025 |
+| Février | **+1,49 °C** | 5e plus chaud | +1,76 °C en 2024 |
+| Mars | **+1,48 °C** | 4e plus chaud | +1,68 °C en 2024 |
+| Avril | **+1,43 °C** | 4e plus chaud | +1,58 °C en 2024 |
+| Mai | **+1,42 °C** | 2e plus chaud | +1,52 °C en 2024 |
+| Juin | **+1,39 °C** | 2e plus chaud | +1,50 °C en 2024 |
+| Juillet | **+1,47 °C** | 3e plus chaud | +1,52 °C en 2023 |
+| Août | **+1,65 °C** | **le plus chaud** | +1,51 °C en 2024 |
+| Septembre | **+1,63 °C** | 2e plus chaud | +1,74 °C en 2023 |
+| Octobre | **+1,75 °C** | **le plus chaud** | +1,70 °C en 2023 |
+| Novembre | **+2,05 °C** | **le plus chaud** | +1,75 °C en 2023 |
+| Décembre (du 1er au 26) | **+1,83 °C** | **le plus chaud** | +1,74 °C en 2023 |
+| **Année 2026** (au 26 décembre) | **+1,59 °C** | 2e plus chaud | +1,60 °C en 2024 |
 
-Écart à 1850-1900 : estimation, avec les décalages mensuels de Copernicus, aussi pour la moyenne de l'année. Un mois au-dessus de 1,5 °C ne signifie pas que l'accord de Paris est dépassé : son seuil porte sur une moyenne de long terme.
+Écart à 1850-1900 : estimation, avec les décalages mensuels de Copernicus, pour chaque jour, chaque mois et l'année. Un jour ou un mois au-dessus de 1,5 °C ne signifie pas que l'accord de Paris est dépassé : son seuil porte sur une moyenne de long terme.
 
 **Jours records sur les 30 derniers : 26** (les 10 plus récents ci-dessous)
 
@@ -70,7 +70,7 @@ C'est **le plus chaud** des 26 décembre depuis 1979.
 
 ![Température de surface des océans](images/oceans_temperature.png)
 
-![Température de surface des océans : écart à la normale](images/oceans_ecart.png)
+![Température de surface des océans : écart à la normale 1991-2020](images/oceans_ecart.png)
 
 | Période | Température | Écart à la normale | Rang depuis 1979 |
 |---|---|---|---|
