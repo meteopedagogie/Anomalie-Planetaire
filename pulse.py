@@ -203,7 +203,7 @@ def main():
             tout.append([fichier, j, *brut[j][:2], f"{S[j][1]:.3f}" if pre else "", S[j][2]])
         print(nom, d, v, e, statut, "rang", r, "records 30 j", len(B_))
     md += ["---", "", "Source : Copernicus Climate Change Service (C3S)/ECMWF, ERA5, [Climate Pulse](https://pulse.climate.copernicus.eu/). "
-           "Données disponibles avec environ deux jours de retard.", "", "**Réalisation : @MeteoPedagogie**"]
+           "Données disponibles avec environ deux jours de retard.", "", "**Réalisation : @MeteoPedagogie** <img src='logo/logo-meteo-pedagogie.png' alt='Logo Météo Pédagogie' height='28' align='absmiddle'>"]
     os.makedirs("donnees", exist_ok=True)
     with open("donnees/400_derniers_jours.csv", "w", newline="", encoding="utf-8") as f:
         csv.writer(f).writerows([["serie", "date", "temperature", "ecart_1991_2020", "ecart_1850_1900", "statut"]] + tout)

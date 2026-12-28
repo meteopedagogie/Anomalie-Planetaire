@@ -149,4 +149,4 @@ C'est **le plus chaud** des 26 décembre depuis 1979.
 
 Source : Copernicus Climate Change Service (C3S)/ECMWF, ERA5, [Climate Pulse](https://pulse.climate.copernicus.eu/). Données disponibles avec environ deux jours de retard.
 
-**Réalisation : @MeteoPedagogie**
+**Réalisation : @MeteoPedagogie** <img src='logo/logo-meteo-pedagogie.png' alt='Logo Météo Pédagogie' height='28' align='absmiddle'>

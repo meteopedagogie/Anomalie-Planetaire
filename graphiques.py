@@ -6,6 +6,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
+from signature import signer
 
 for q in ("Regular", "Bold"):
     fm.fontManager.addfont(f"polices/Inter-{q}.otf")
@@ -17,8 +18,8 @@ DEBUTS = [dt.date(2024, m, 1).timetuple().tm_yday for m in range(1, 13)]
 
 
 def signer(fig, source):
-    for y, t in ((.047, source), (.017, "Réalisation : @MeteoPedagogie")):
-        fig.text(.98, y, t, fontsize=14.5, fontweight="bold", color=ENCRE, ha="right")
+    fig.text(.98, .047, source, fontsize=14.5, fontweight="bold", color=ENCRE, ha="right")
+    signer(fig, .98, .017, "Réalisation : @MeteoPedagogie", fontsize=14.5, fontweight="bold", color=ENCRE, ha="right")
 
 
 def x(d):
