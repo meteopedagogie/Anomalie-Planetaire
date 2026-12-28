@@ -22,23 +22,23 @@ C'est **le plus chaud** des 26 décembre depuis 1940.
 
 ![Anomalie attendue en fin de mois](images/air_fin_de_mois.png)
 
-**+1,87 °C** par rapport à 1850-1900 (± 0,01 °C), soit 13,61 °C : ce serait **le plus chaud** des mois de décembre depuis 1940. Record précédent : +1,77 °C en 2023. Calcul avec 26 jours mesurés et 5 jours simulés.
+**+1,87 °C** par rapport à 1850-1900 (± 0,02 °C), soit 13,61 °C : ce serait **le plus chaud** des mois de décembre depuis 1940. Record précédent : +1,77 °C en 2023. Calcul avec 26 jours mesurés et 5 jours simulés.
 
 | Jour | Température | Écart à 1850-1900 | Marge | Record à battre ce jour-là |
 |---|---|---|---|---|
 | 27 décembre 2026 | 13,64 °C | **+2,06 °C** | ± 0,05 °C | 13,51 °C en 2023 |
 | 28 décembre 2026 | 13,63 °C | **+2,06 °C** | ± 0,05 °C | 13,53 °C en 2023 |
 | 29 décembre 2026 | 13,65 °C | **+2,09 °C** | ± 0,05 °C | 13,51 °C en 2023 |
-| 30 décembre 2026 | 13,65 °C | **+2,10 °C** | ± 0,05 °C | 13,49 °C en 2024 |
-| 31 décembre 2026 | 13,64 °C | **+2,10 °C** | ± 0,06 °C | 13,42 °C en 2023 |
-| 1er janvier 2027 | 13,64 °C | **+2,11 °C** | ± 0,06 °C | 13,40 °C en 2024 |
-| 2 janvier 2027 | 13,68 °C | **+2,15 °C** | ± 0,07 °C | 13,30 °C en 2024 |
-| 3 janvier 2027 | 13,68 °C | **+2,16 °C** | ± 0,09 °C | 13,24 °C en 2025 |
-| 4 janvier 2027 | 13,68 °C | **+2,18 °C** | ± 0,10 °C | 13,18 °C en 2025 |
-| 5 janvier 2027 | 13,72 °C | **+2,23 °C** | ± 0,12 °C | 13,14 °C en 2025 |
-| 6 janvier 2027 | 13,75 °C | **+2,25 °C** | ± 0,12 °C | 13,16 °C en 2026 |
+| 30 décembre 2026 | 13,66 °C | **+2,10 °C** | ± 0,05 °C | 13,49 °C en 2024 |
+| 31 décembre 2026 | 13,65 °C | **+2,11 °C** | ± 0,05 °C | 13,42 °C en 2023 |
+| 1er janvier 2027 | 13,65 °C | **+2,12 °C** | ± 0,06 °C | 13,40 °C en 2024 |
+| 2 janvier 2027 | 13,68 °C | **+2,16 °C** | ± 0,07 °C | 13,30 °C en 2024 |
+| 3 janvier 2027 | 13,69 °C | **+2,17 °C** | ± 0,08 °C | 13,24 °C en 2025 |
+| 4 janvier 2027 | 13,70 °C | **+2,20 °C** | ± 0,09 °C | 13,18 °C en 2025 |
+| 5 janvier 2027 | 13,74 °C | **+2,24 °C** | ± 0,11 °C | 13,14 °C en 2025 |
+| 6 janvier 2027 | 13,75 °C | **+2,26 °C** | ± 0,12 °C | 13,16 °C en 2026 |
 
-En gras : au-dessus du record du jour. Moyenne des modèles IFS et AIFS d'ECMWF, départ du 28 décembre 2026, corrigés de leur écart récent avec ERA5. La marge vient des erreurs constatées sur 196 anciennes prévisions. Données ouvertes ECMWF, licence CC-BY 4.0.
+En gras : au-dessus du record du jour. 102 simulations d'ECMWF du 28 décembre 2026 : les modèles IFS et AIFS, et leurs ensembles de 50 scénarios chacun, corrigés de leur écart récent avec ERA5. La marge vient des erreurs constatées sur 104 anciennes prévisions. Données ouvertes ECMWF, licence CC-BY 4.0.
 
 | Période | Température | Écart à 1850-1900 | Écart à 1991-2020 | Rang depuis 1940 |
 |---|---|---|---|---|
