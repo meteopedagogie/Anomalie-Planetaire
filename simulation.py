@@ -1,6 +1,6 @@
 """Simulation des 10 prochains jours et anomalie attendue en fin de mois.
 
-Moyenne des deux modèles d'ECMWF (IFS et AIFS), chacun corrigé de son écart moyen avec ERA5 sur les 30 derniers jours vérifiés, échéance par échéance.
+Moyenne de quatre prévisions d'ECMWF (IFS, AIFS et leurs deux ensembles de 50 scénarios), chacune corrigée de son écart moyen avec ERA5 sur les 30 derniers jours vérifiés, échéance par échéance.
 Les marges (2 écarts types) viennent des erreurs du même calcul refait sur toutes les anciennes prévisions de donnees/previsions.csv.
 """
 import calendar
@@ -19,7 +19,8 @@ UN = dt.timedelta(1)
 class Archive:
     def __init__(self, P, S):
         self.P = {(dt.date.fromisoformat(d), m, j): v for (d, m, j), v in P.items()}
-        self.S, self.departs = S, sorted({k[0] for k in self.P})
+        self.S = S
+        self.departs = sorted(d for d in {k[0] for k in self.P} if all((d, m, j) in self.P for m in ecmwf.MODELES for j in range(1, ecmwf.JOURS + 1)))
         self.err = {}
         for (r, m, j), v in self.P.items():
             q = r + (j - 1) * UN
@@ -78,7 +79,7 @@ def rubrique(S, nb, fr, rang, MOIS):
     fin, auj = max(S), dt.datetime.now(dt.timezone.utc).date()
     P = ecmwf.completer([auj - k * UN for k in range(6)])
     A = Archive(P, S)
-    r = max(d for d in A.departs if all((d, m, j) in A.P for m in ecmwf.MODELES for j in range(1, ecmwf.JOURS + 1)))
+    r = max(A.departs)
     if (auj - r).days > 2:
         raise RuntimeError(f"prévisions trop anciennes : {r}")
     R = A.simule(r, fin)
@@ -95,7 +96,7 @@ def rubrique(S, nb, fr, rang, MOIS):
     N = lambda d: normale[d.month, d.day]
     rec = lambda d: max((v[0], j.year) for j, v in S.items() if (j.month, j.day) == (d.month, d.day) and j < d)
     X = [d for d in (fin - k * UN for k in range(30, -1, -1))]
-    source = f"Source : C3S/ECMWF, ERA5 et prévisions ECMWF (IFS, AIFS) du {fr(r)}"
+    source = f"Source : C3S/ECMWF, ERA5 et prévisions ECMWF (IFS, AIFS et ensembles) du {fr(r)}"
     for ecart, titre, fichier in ((True, "Température mondiale : l'écart à l'ère préindustrielle, 10 jours à l'avance", "air_simulation_ecart"),
                                   (False, "Température mondiale de l'air : la simulation à 10 jours", "air_simulation_temperature")):
         b = (lambda d: N(d)) if ecart else (lambda d: 0)
@@ -110,7 +111,7 @@ def rubrique(S, nb, fr, rang, MOIS):
         nm = np.mean([N(dt.date(a, m, k)) for k in range(1, jm + 1)])
         e = v - nm
         z = next(z for z in (1, 2, 3, 4, 5) if len([1 for q in range(n - z, n + z + 1) for _ in M.get(q, [])]) >= 12 or z == 5)
-        me = max(.01, 2 * ecart_type([y for q in range(n - z, n + z + 1) for y in M.get(q, [])]))
+        me = max(.02, 2 * ecart_type([y for q in range(n - z, n + z + 1) for y in M.get(q, [])]))
         H = {}
         for j, w in S.items():
             if j.month == m and j.year < a:
@@ -134,8 +135,8 @@ def rubrique(S, nb, fr, rang, MOIS):
         print("Fin de mois", a, m, round(e, 3), "+/-", round(me, 3), "rang", k, "record", H[0])
     md += ["| Jour | Température | Écart à 1850-1900 | Marge | Record à battre ce jour-là |", "|---|---|---|---|---|"]
     md += [f"| {fr(d)} | {nb(R[d][0])} °C | {'**' if R[d][0] > rec(d)[0] else ''}{nb(R[d][0] - N(d), True)} °C{'**' if R[d][0] > rec(d)[0] else ''} | ± {nb(marge[d])} °C | {nb(rec(d)[0])} °C en {rec(d)[1]} |" for d in dates]
-    md += ["", f"En gras : au-dessus du record du jour. Moyenne des modèles IFS et AIFS d'ECMWF, départ du {fr(r)}, corrigés de leur écart récent avec ERA5. "
-           f"La marge vient des erreurs constatées sur {len({q for q in A.departs})} anciennes prévisions. Données ouvertes ECMWF, licence CC-BY 4.0.", ""]
+    md += ["", f"En gras : au-dessus du record du jour. 102 simulations d'ECMWF du {fr(r)} : les modèles IFS et AIFS, et leurs ensembles de 50 scénarios chacun, corrigés de leur écart récent avec ERA5. "
+           f"La marge vient des erreurs constatées sur {len(A.departs)} anciennes prévisions. Données ouvertes ECMWF, licence CC-BY 4.0.", ""]
     print("Simulation du", r, "ERA5 au", fin, {str(d)[5:]: (round(R[d][0], 2), round(marge[d], 2)) for d in dates})
     print("Erreur du mois selon les jours simulés", {n: (len(x), round(ecart_type(x), 3)) for n, x in sorted(M.items())})
     return md

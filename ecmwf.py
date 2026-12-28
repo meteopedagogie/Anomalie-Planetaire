@@ -13,7 +13,7 @@ import numpy as np
 import requests
 
 SITES = ("https://storage.googleapis.com/ecmwf-open-data/", "https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/")
-MODELES = ("ifs", "aifs-single")
+MODELES = ("ifs", "aifs-single", "ifs-ens", "aifs-ens")  # les deux derniers : moyenne de 50 scénarios
 FICHIER = "donnees/previsions.csv"
 JOURS = 10
 _l = threading.local()
@@ -39,12 +39,19 @@ def prendre(chemin, octets=None, essais=8):
     return None
 
 
-def moyenne_mondiale(jour, modele, heure):
-    """Température moyenne de la planète (°C) à une échéance ; None si le fichier manque."""
-    p = f"{jour:%Y%m%d}/00z/{modele}/0p25/oper/{jour:%Y%m%d}000000-{heure}h-oper-fc"
-    i = prendre(p + ".index")
-    x = next((x for x in map(json.loads, filter(None, (i or b"").decode().splitlines())) if x["param"] == "2t"), None)
-    g = x and prendre(p + ".grib2", (x["_offset"], x["_length"]))
+def reperer(t):
+    """Emplacement des champs de température à 2 m d'une échéance : un seul pour IFS et AIFS, un par scénario pour les ensembles."""
+    jour, modele, heure = t
+    ens = modele.endswith("-ens")
+    dossier = modele.removesuffix("-ens") if modele == "ifs-ens" else modele
+    p = f"{jour:%Y%m%d}/00z/{dossier}/0p25/{'enfo' if ens else 'oper'}/{jour:%Y%m%d}000000-{heure}h-{'enfo-ef' if modele == 'ifs-ens' else 'enfo-pf' if ens else 'oper-fc'}"
+    L = [x for x in map(json.loads, filter(None, (prendre(p + ".index") or b"").decode().splitlines())) if x["param"] == "2t" and (not ens or x["type"] == "pf")]
+    return [(t, p + ".grib2", x["_offset"], x["_length"]) for x in (L if ens else L[:1])]
+
+
+def moyenne_mondiale(q):
+    """Température moyenne de la planète (°C) d'un champ ; None si le fichier manque ou est abîmé."""
+    g = prendre(q[1], q[2:])
     if not g or g[:4] != b"GRIB" or g[-4:] != b"7777":
         return None
     h = eccodes.codes_new_from_message(g)
@@ -62,12 +69,17 @@ def lire():
         return {(r["depart"], r["modele"], int(r["jour"])): float(r["temperature"]) for r in csv.DictReader(f)}
 
 
-def completer(departs, fils=16):
+def completer(departs, fils=32):
     """Ajoute au fichier les départs absents : une moyenne par jour (0, 6, 12 et 18 h), jour 1 = jour du départ."""
     P = lire()
     T = [(d, m, h) for d in departs for m in MODELES if (str(d), m, 1) not in P or (str(d), m, JOURS) not in P for h in range(0, 24 * JOURS, 6)]
     with ThreadPoolExecutor(fils) as ex:
-        V = dict(zip(T, ex.map(lambda t: moyenne_mondiale(*t), T)))
+        Q = [q for L in ex.map(reperer, T) for q in L]
+        V = {}
+        for q, v in zip(Q, ex.map(moyenne_mondiale, Q)):
+            if v is not None:
+                V.setdefault(q[0], []).append(v)
+    V = {t: sum(v) / len(v) for t, v in V.items() if len(v) >= (45 if t[1].endswith("-ens") else 1)}
     for d in departs:
         for m in MODELES:
             for j in range(1, JOURS + 1):
