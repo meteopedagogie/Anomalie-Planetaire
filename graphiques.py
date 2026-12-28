@@ -25,7 +25,7 @@ def x(d):
     return dt.date(2024, d.month, d.day).timetuple().tm_yday
 
 
-def tracer(S, ecart, titre, sous_titre, fichier, nb, date_fr):
+def tracer(S, ecart, titre, sous_titre, fichier, nb, date_fr, reference):
     dernier = max(S)
     an, k = dernier.year, 1 if ecart else 0
     annees = range(min(S).year, an)
@@ -40,12 +40,12 @@ def tracer(S, ecart, titre, sous_titre, fichier, nb, date_fr):
     for n, a in enumerate(a for a in annees if a not in chaudes):
         ax.plot(*zip(*L[a]), color="#c3cad1", lw=.7, zorder=1, label=f"{min(S).year}-{an - 1}, chaque année" if n == 0 else None)
     if ecart:
-        ax.axhline(0, color=ENCRE, lw=1.8, ls=(0, (5, 3)), zorder=3, label="Normale 1991-2020")
+        ax.axhline(0, color=ENCRE, lw=1.8, ls=(0, (5, 3)), zorder=3, label=reference)
     else:
         N = {}
         for j in sorted(S)[-731:]:
             N[x(j)] = S[j][0] - S[j][1]
-        ax.plot(*zip(*sorted(N.items())), color=ENCRE, lw=1.8, ls=(0, (5, 3)), zorder=3, label="Normale 1991-2020")
+        ax.plot(*zip(*sorted(N.items())), color=ENCRE, lw=1.8, ls=(0, (5, 3)), zorder=3, label=reference)
     for a, c in zip(sorted(chaudes, reverse=True), AUTRES):
         ax.plot(*zip(*L[a]), color=c, lw=2, zorder=4, label=str(a))
     ax.plot(*zip(*L[an]), color=ROUGE, lw=3.6, zorder=6, label=str(an), solid_capstyle="round")
@@ -69,7 +69,7 @@ def tracer(S, ecart, titre, sous_titre, fichier, nb, date_fr):
     fig.text(.02, .935, titre.format(an=an), fontsize=31, fontweight="bold", color=ENCRE)
     fig.text(.02, .89, sous_titre, fontsize=18, color=GRIS)
     h, l = ax.get_legend_handles_labels()
-    ordre = sorted(range(len(l)), key=lambda i: (l[i] != str(an), not l[i].isdigit(), l[i].startswith("Normale") is False, l[i]))
+    ordre = sorted(range(len(l)), key=lambda i: (l[i] != str(an), not l[i].isdigit(), l[i] != reference, l[i]))
     leg = fig.legend([h[i] for i in ordre], [l[i] for i in ordre], loc="upper left", bbox_to_anchor=(.012, .872), ncols=5, frameon=False,
                      fontsize=16, labelcolor=ENCRE, handlelength=1.8, columnspacing=1.8)
     for q in leg.get_lines():

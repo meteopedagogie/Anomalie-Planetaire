@@ -6,6 +6,7 @@ import os
 import time
 from decimal import ROUND_HALF_UP, Decimal
 
+import numpy as np
 import requests
 
 from graphiques import tracer, tracer_mois
@@ -16,6 +17,18 @@ SERIES = [("Air, monde entier", "2t_global", "2t", 1940, "air", "Température mo
 # Février et juin sont précisés au millième pour retomber sur les valeurs publiées après arrondi.
 PREINDUSTRIEL = [.96, .957, .95, .91, .87, .828, .80, .80, .81, .85, .89, .93]
 MOIS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
+
+
+def decalages():
+    """{(mois, jour): décalage}, sans marche d'escalier d'un mois à l'autre : droites entre les milieux de mois, calées pour que la moyenne de chaque mois redonne PREINDUSTRIEL."""
+    J = [dt.date(2023, 1, 1) + dt.timedelta(k) for k in range(365)]
+    milieux = [(dt.date(2023, m, 1) - J[0]).days + ((dt.date(2023 + m // 12, m % 12 + 1, 1) - dt.date(2023, m, 1)).days - 1) / 2 for m in range(1, 13)]
+    base = np.array([np.interp(range(365), milieux, ligne, period=365) for ligne in np.eye(12)]).T
+    par_mois = np.array([base[[j.month == m for j in J]].mean(axis=0) for m in range(1, 13)])
+    v = base @ np.linalg.solve(par_mois, PREINDUSTRIEL)
+    D = {(j.month, j.day): float(x) for j, x in zip(J, v)}
+    D[2, 29] = (D[2, 28] + D[3, 1]) / 2
+    return D
 
 
 def fr(d, annee=True):
@@ -95,20 +108,30 @@ def mensuel(S, an):
 
 
 def annuel(S, an):
-    """(écart de l'année à 1850-1900, record annuel précédent, son année, rang, partiel, écart à 1991-2020) ; chaque jour reçoit le décalage de son mois ; le rang d'une année en cours compare les mêmes jours, le record porte sur l'année entière."""
+    """(écart de l'année, record annuel précédent, son année, rang, partiel) ; le rang d'une année en cours compare les mêmes jours, le record porte sur l'année entière."""
     fin = max(j for j in S if j.year == an)
     E, P = {}, {}
     for j, v in S.items():
         if j.year <= an:
-            E.setdefault(j.year, []).append(v[1] + PREINDUSTRIEL[j.month - 1])
+            E.setdefault(j.year, []).append(v[1])
             if (j.month, j.day) <= (fin.month, fin.day):
-                P.setdefault(j.year, []).append(v[1] + PREINDUSTRIEL[j.month - 1])
+                P.setdefault(j.year, []).append(v[1])
     E, P = ({a: sum(z) / len(z) for a, z in d.items()} for d in (E, P))
     ar = max((a for a in E if a < an), key=E.get)
-    return E[an], E[ar], ar, 1 + sum(x > P[an] for x in P.values()), fin != dt.date(an, 12, 31), moyenne(S, fin, dt.date(an, 1, 1))[1]
+    return E[an], E[ar], ar, 1 + sum(x > P[an] for x in P.values()), fin != dt.date(an, 12, 31)
+
+
+def table_mensuelle(S, fichier):
+    Z = {}
+    for j, v in S.items():
+        Z.setdefault((j.year, j.month), []).append(v[1])
+    with open(fichier, "w", newline="", encoding="utf-8") as f:
+        csv.writer(f).writerows([["annee"] + MOIS] + [[a] + [f"{sum(Z[a, m]) / len(Z[a, m]):.3f}" if (a, m) in Z else "" for m in range(1, 13)]
+                                                      for a in range(min(S).year, max(S).year + 1)])
 
 
 def rubrique_mois(S, court, titre_, zone, debut):
+    """S : écarts à 1850-1900 pour l'air, à 1991-2020 pour les océans."""
     d, md, M = max(S), [], {}
     for an in ([d.year, d.year - 1] if d.month == 1 else [d.year]):
         T = mensuel(S, an)
@@ -116,48 +139,45 @@ def rubrique_mois(S, court, titre_, zone, debut):
         A = annuel(S, an)
         note = f"En cours, jusqu'au {fr(fin, False)}" if A[4] else ""
         pre = court == "air"
-        D = [(m, e + PREINDUSTRIEL[m - 1], x + PREINDUSTRIEL[m - 1], a, k, p) for m, e, x, a, k, p in T] if pre else T
         ref = "l'ère préindustrielle (1850-1900)" if pre else "la normale 1991-2020"
-        tracer_mois(D, an, f"{titre_} : anomalies mensuelles en {an}", f"Écart moyen de chaque mois{' et de l’année' if pre else ''} à {ref}, {zone}, records depuis {debut}", f"{court}_mois_{an}", nb, note,
+        tracer_mois(T, an, f"{titre_} : anomalies mensuelles en {an}", f"Écart moyen de chaque mois{' et de l’année' if pre else ''} à {ref}, {zone}, records depuis {debut}", f"{court}_mois_{an}", nb, note,
                     f"Source : C3S/ECMWF, ERA5 (Climate Pulse), données jusqu'au {fr(fin)}", 1.5 if pre else None,
-                    ("an", *A[:5]) if pre else None)
+                    ("an", *A) if pre else None)
         md += [f"### Anomalies par mois en {an}", "", f"![Anomalies mensuelles {an}](images/{court}_mois_{an}.png)", "",
-               "| Mois | " + ("Écart à 1850-1900 | " if pre else "") + f"Écart à 1991-2020 | Rang depuis {debut} | Record précédent |", "|---|---|---|---|" + ("---|" if pre else "")]
-        md += [f"| {MOIS[m - 1].capitalize()}{f' (du 1er au {fin.day})' if p else ''} | " + (f"**{nb(y, True)} °C** | {nb(e, True)} °C" if pre else f"**{nb(e, True)} °C**")
-               + f" | {rang(k)} | {nb(z, True)} °C en {a} |" for (m, e, x, a, k, p), (_, y, z, *_r) in zip(T, D)] + [""]
+               f"| Mois | Écart à {'1850-1900' if pre else '1991-2020'} | Rang depuis {debut} | Record précédent |", "|---|---|---|---|"]
+        md += [f"| {MOIS[m - 1].capitalize()}{f' (du 1er au {fin.day})' if p else ''} | **{nb(e, True)} °C** | {rang(k)} | {nb(x, True)} °C en {a} |" for m, e, x, a, k, p in T] + [""]
         if pre:
-            md[-1:] = [f"| **Année {an}**{f' (au {fr(fin, False)})' if A[4] else ''} | **{nb(A[0], True)} °C** | {nb(A[5], True)} °C | {rang(A[3])} | "
+            md[-1:] = [f"| **Année {an}**{f' (au {fr(fin, False)})' if A[4] else ''} | **{nb(A[0], True)} °C** | {rang(A[3])} | "
                        f"{nb(A[1], True)} °C en {A[2]} |", ""]
-            md += ["Écart à 1850-1900 : estimation, avec les décalages mensuels de Copernicus, aussi pour la moyenne de l'année. Un mois au-dessus de 1,5 °C ne signifie pas que l'accord de Paris est dépassé : "
+            md += ["Écart à 1850-1900 : estimation, avec les décalages mensuels de Copernicus, pour chaque jour, chaque mois et l'année. Un jour ou un mois au-dessus de 1,5 °C ne signifie pas que l'accord de Paris est dépassé : "
                    "son seuil porte sur une moyenne de long terme.", ""]
-    L = [[a, *(f"{v:.3f}" if v is not None else "" for v in
-               (lambda z: [sum(z[m]) / len(z[m]) if m in z else None for m in range(1, 13)])({m: [v[1] for j, v in S.items() if j.year == a and j.month == m] for m in range(1, 13) if any(j.year == a and j.month == m for j in S)}))]
-         for a in range(debut, d.year + 1)]
-    os.makedirs("donnees", exist_ok=True)
-    with open(f"donnees/{court}_anomalies_mensuelles.csv", "w", newline="", encoding="utf-8") as f:
-        csv.writer(f).writerows([["annee"] + MOIS] + L)
-    if court == "air":
-        with open("donnees/air_anomalies_mensuelles_preindustriel.csv", "w", newline="", encoding="utf-8") as f:
-            csv.writer(f).writerows([["annee"] + MOIS] + [[l[0]] + [f"{float(v) + PREINDUSTRIEL[i]:.3f}" if v else "" for i, v in enumerate(l[1:])] for l in L])
     return md
 
 
 def main():
-    md, tout = ["# Température de la planète", ""], []
+    md, tout, D = ["# Température de la planète", ""], [], decalages()
+    os.makedirs("donnees", exist_ok=True)
     for nom, fichier, col, debut, court, titre_, zone in SERIES:
-        S = lire(fichier, col, debut)
+        brut = S = lire(fichier, col, debut)
+        table_mensuelle(brut, f"donnees/{court}_anomalies_mensuelles.csv")
+        pre = court == "air"
+        if pre:  # l'air est comparé à l'ère préindustrielle, les océans à 1991-2020
+            S = {j: (t, e + D[j.month, j.day], z) for j, (t, e, z) in brut.items()}
+            table_mensuelle(S, "donnees/air_anomalies_mensuelles_preindustriel.csv")
+        ref = "à l'ère préindustrielle (1850-1900)" if pre else "à la normale 1991-2020"
+        colonne, ligne = ("Écart à 1850-1900", "Moyenne 1850-1900 (estimée)") if pre else ("Écart à la normale", "Normale 1991-2020")
         d = max(S)
         v, e, statut = S[d]
         r, rec, battus = etude(S, d)
-        md += [f"## {nom} : {fr(d)}", "", f"**{nb(v)} °C**, soit **{nb(e, True)} °C** par rapport à la normale 1991-2020"
+        md += [f"## {nom} : {fr(d)}", "", f"**{nb(v)} °C**, soit **{nb(e, True)} °C** par rapport {ref}"
                + (" (valeur provisoire)" if statut != "FINAL" else "") + ".", "",
                f"C'est {rang(r) if r == 1 else 'le ' + rang(r)} des {fr(d, False)} depuis {debut}.", ""]
         if battus:
             md += [f"🔴 **Record {battus[0][0]}** : l'ancien était de {nb(battus[0][1][0])} °C, le {fr(battus[0][1][1])}.", ""]
-        tracer(S, False, titre_ + " en {an}", f"Moyenne quotidienne {zone}, comparée aux années précédentes depuis {debut}", f"{court}_temperature", nb, fr)
-        tracer(S, True, titre_ + " en {an} : écart à la normale", f"Écart quotidien à la moyenne 1991-2020 du même jour, {zone}, depuis {debut}", f"{court}_ecart", nb, fr)
-        md += [f"![{titre_}](images/{court}_temperature.png)", "", f"![{titre_} : écart à la normale](images/{court}_ecart.png)", ""]
-        md += ["| Période | Température | Écart à la normale | Rang depuis " + str(debut) + " |", "|---|---|---|---|"]
+        tracer(S, False, titre_ + " en {an}", f"Moyenne quotidienne {zone}, comparée aux années précédentes depuis {debut}", f"{court}_temperature", nb, fr, ligne)
+        tracer(S, True, titre_ + (" en {an} : écart à l'ère préindustrielle" if pre else " en {an} : écart à la normale"), f"Écart quotidien à la moyenne {'1850-1900' if pre else '1991-2020'} du même jour, {zone}, depuis {debut}", f"{court}_ecart", nb, fr, ligne)
+        md += [f"![{titre_}](images/{court}_temperature.png)", "", f"![{titre_} : écart {ref}](images/{court}_ecart.png)", ""]
+        md += ["| Période | Température | " + colonne + " | Rang depuis " + str(debut) + " |", "|---|---|---|---|"]
         for titre, deb in ((f"{MOIS[d.month - 1].capitalize()}, du 1er au {d.day}", d.replace(day=1)), (f"{d.year}, du 1er janvier au {fr(d, False)}", d.replace(month=1, day=1))):
             m, a, k = moyenne(S, d, deb)
             md.append(f"| {titre} | {nb(m)} °C | {nb(a, True)} °C | {rang(k)} |")
@@ -174,13 +194,13 @@ def main():
         if B_:
             md += ["| Jour | Valeur | Record | Ancien record |", "|---|---|---|---|"] + B_[:10] + [""]
         for j in sorted(S)[-400:]:
-            tout.append([fichier, j, S[j][0], S[j][1], S[j][2]])
+            tout.append([fichier, j, *brut[j][:2], f"{S[j][1]:.3f}" if pre else "", S[j][2]])
         print(nom, d, v, e, statut, "rang", r, "records 30 j", len(B_))
     md += ["---", "", "Source : Copernicus Climate Change Service (C3S)/ECMWF, ERA5, [Climate Pulse](https://pulse.climate.copernicus.eu/). "
            "Données disponibles avec environ deux jours de retard.", "", "**Réalisation : @MeteoPedagogie**"]
     os.makedirs("donnees", exist_ok=True)
     with open("donnees/400_derniers_jours.csv", "w", newline="", encoding="utf-8") as f:
-        csv.writer(f).writerows([["serie", "date", "temperature", "ecart_1991_2020", "statut"]] + tout)
+        csv.writer(f).writerows([["serie", "date", "temperature", "ecart_1991_2020", "ecart_1850_1900", "statut"]] + tout)
     with open("README.md", "w", encoding="utf-8") as f:
         f.write("\n".join(md) + "\n")
 
