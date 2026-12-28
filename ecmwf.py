@@ -1,4 +1,4 @@
-"""Prévisions mondiales d'ECMWF (données ouvertes, CC-BY 4.0) : température moyenne de la planète, jour par jour, jusqu'à 15 jours."""
+"""Prévisions mondiales d'ECMWF (données ouvertes, CC-BY 4.0) : température moyenne de la planète, jour par jour, jusqu'à 10 jours."""
 import csv
 import datetime as dt
 import json
@@ -15,7 +15,7 @@ import requests
 SITES = ("https://storage.googleapis.com/ecmwf-open-data/", "https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/")
 MODELES = ("ifs", "aifs-single")
 FICHIER = "donnees/previsions.csv"
-JOURS = 15
+JOURS = 10
 _l = threading.local()
 
 

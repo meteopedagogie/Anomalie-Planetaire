@@ -1,4 +1,4 @@
-"""Simulation des 15 prochains jours et anomalie attendue en fin de mois.
+"""Simulation des 10 prochains jours et anomalie attendue en fin de mois.
 
 Moyenne des deux modèles d'ECMWF (IFS et AIFS), chacun corrigé de son écart moyen avec ERA5 sur les 30 derniers jours vérifiés, échéance par échéance.
 Les marges (2 écarts types) viennent des erreurs du même calcul refait sur toutes les anciennes prévisions de donnees/previsions.csv.
@@ -96,12 +96,12 @@ def rubrique(S, nb, fr, rang, MOIS):
     rec = lambda d: max((v[0], j.year) for j, v in S.items() if (j.month, j.day) == (d.month, d.day) and j < d)
     X = [d for d in (fin - k * UN for k in range(30, -1, -1))]
     source = f"Source : C3S/ECMWF, ERA5 et prévisions ECMWF (IFS, AIFS) du {fr(r)}"
-    for ecart, titre, fichier in ((True, "Température mondiale : l'écart à l'ère préindustrielle, 15 jours à l'avance", "air_simulation_ecart"),
-                                  (False, "Température mondiale de l'air : la simulation à 15 jours", "air_simulation_temperature")):
+    for ecart, titre, fichier in ((True, "Température mondiale : l'écart à l'ère préindustrielle, 10 jours à l'avance", "air_simulation_ecart"),
+                                  (False, "Température mondiale de l'air : la simulation à 10 jours", "air_simulation_temperature")):
         b = (lambda d: N(d)) if ecart else (lambda d: 0)
         tracer_simulation([(d, S[d][0] - b(d)) for d in X], [(d, R[d][0] - b(d), marge[d]) for d in dates], [(d, rec(d)[0] - b(d)) for d in X + dates], ecart, titre,
                           ("Écart quotidien à la moyenne 1850-1900" if ecart else "Moyenne quotidienne à 2 mètres, monde entier") + f", simulation jusqu'au {fr(dates[-1])}", fichier, nb, fr, source)
-    md = ["### Simulation des 15 prochains jours", "", "![Simulation de l'écart à 1850-1900](images/air_simulation_ecart.png)", "",
+    md = ["### Simulation des 10 prochains jours", "", "![Simulation de l'écart à 1850-1900](images/air_simulation_ecart.png)", "",
           "![Simulation de la température](images/air_simulation_temperature.png)", ""]
     x = A.fin_de_mois(r, fin)
     if x:
