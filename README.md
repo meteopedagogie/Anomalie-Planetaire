@@ -1,12 +1,12 @@
 # Température de la planète
 
-## Air, monde entier : 27 décembre 2026
+## Air, monde entier : 28 décembre 2026
 
-**13,63 °C**, soit **+2,05 °C** par rapport à l'ère préindustrielle (1850-1900) et **+1,10 °C** par rapport à la normale 1991-2020 (valeur provisoire).
+**13,63 °C**, soit **+2,06 °C** par rapport à l'ère préindustrielle (1850-1900) et **+1,11 °C** par rapport à la normale 1991-2020 (valeur provisoire).
 
-C'est **le plus chaud** des 27 décembre depuis 1940.
+C'est **le plus chaud** des 28 décembre depuis 1940.
 
-🔴 **Record pour un 27 décembre** : l'ancien était de 13,51 °C, le 27 décembre 2023.
+🔴 **Record pour un 28 décembre** : l'ancien était de 13,53 °C, le 28 décembre 2023.
 
 ![Température mondiale de l'air](images/air_temperature.png)
 
@@ -22,19 +22,18 @@ C'est **le plus chaud** des 27 décembre depuis 1940.
 
 ![Anomalie attendue en fin de mois](images/air_fin_de_mois.png)
 
-**+1,87 °C** par rapport à 1850-1900 (± 0,02 °C), soit 13,61 °C : ce serait **le plus chaud** des mois de décembre depuis 1940. Record précédent : +1,77 °C en 2023. Calcul avec 27 jours mesurés et 4 jours simulés.
+**+1,87 °C** par rapport à 1850-1900 (± 0,02 °C), soit 13,61 °C : ce serait **le plus chaud** des mois de décembre depuis 1940. Record précédent : +1,77 °C en 2023. Calcul avec 28 jours mesurés et 3 jours simulés.
 
 | Jour | Température | Écart à 1850-1900 | Marge | Record à battre ce jour-là |
 |---|---|---|---|---|
-| 28 décembre 2026 | 13,63 °C | **+2,06 °C** | ± 0,04 °C | 13,53 °C en 2023 |
-| 29 décembre 2026 | 13,64 °C | **+2,08 °C** | ± 0,05 °C | 13,51 °C en 2023 |
-| 30 décembre 2026 | 13,66 °C | **+2,11 °C** | ± 0,05 °C | 13,49 °C en 2024 |
+| 29 décembre 2026 | 13,64 °C | **+2,08 °C** | ± 0,04 °C | 13,51 °C en 2023 |
+| 30 décembre 2026 | 13,66 °C | **+2,11 °C** | ± 0,04 °C | 13,49 °C en 2024 |
 | 31 décembre 2026 | 13,64 °C | **+2,10 °C** | ± 0,05 °C | 13,42 °C en 2023 |
 | 1er janvier 2027 | 13,64 °C | **+2,11 °C** | ± 0,05 °C | 13,40 °C en 2024 |
 | 2 janvier 2027 | 13,69 °C | **+2,17 °C** | ± 0,06 °C | 13,30 °C en 2024 |
 | 3 janvier 2027 | 13,69 °C | **+2,18 °C** | ± 0,07 °C | 13,24 °C en 2025 |
 | 4 janvier 2027 | 13,72 °C | **+2,21 °C** | ± 0,08 °C | 13,18 °C en 2025 |
-| 5 janvier 2027 | 13,79 °C | **+2,30 °C** | ± 0,09 °C | 13,14 °C en 2025 |
+| 5 janvier 2027 | 13,79 °C | **+2,29 °C** | ± 0,09 °C | 13,14 °C en 2025 |
 | 6 janvier 2027 | 13,83 °C | **+2,34 °C** | ± 0,11 °C | 13,16 °C en 2026 |
 | 7 janvier 2027 | 13,83 °C | **+2,34 °C** | ± 0,12 °C | 13,19 °C en 2025 |
 
@@ -42,14 +41,14 @@ En gras : au-dessus du record du jour. 102 simulations d'ECMWF du 29 décembre 2
 
 | Période | Température | Écart à 1850-1900 | Écart à 1991-2020 | Rang depuis 1940 |
 |---|---|---|---|---|
-| Décembre, du 1er au 27 | 13,60 °C | +1,84 °C | +0,91 °C | **le plus chaud** |
-| 2026, du 1er janvier au 27 décembre | 15,11 °C | +1,59 °C | +0,71 °C | 2e plus chaud |
+| Décembre, du 1er au 28 | 13,60 °C | +1,84 °C | +0,92 °C | **le plus chaud** |
+| 2026, du 1er janvier au 28 décembre | 15,11 °C | +1,59 °C | +0,71 °C | 2e plus chaud |
 
 | Record à battre | Valeur | Date |
 |---|---|---|
 | Absolu | 17,16 °C | 22 juillet 2024 |
 | Pour un mois de décembre | 14,15 °C | 1er décembre 2026 |
-| Pour un 27 décembre | 13,51 °C | 27 décembre 2023 |
+| Pour un 28 décembre | 13,53 °C | 28 décembre 2023 |
 
 ### Anomalies par mois en 2026
 
@@ -68,8 +67,8 @@ En gras : au-dessus du record du jour. 102 simulations d'ECMWF du 29 décembre 2
 | Septembre | **+1,63 °C** | +0,82 °C | 2e plus chaud | +1,74 °C en 2023 |
 | Octobre | **+1,75 °C** | +0,90 °C | **le plus chaud** | +1,70 °C en 2023 |
 | Novembre | **+2,05 °C** | +1,16 °C | **le plus chaud** | +1,75 °C en 2023 |
-| Décembre (du 1er au 27) | **+1,84 °C** | +0,91 °C | **le plus chaud** | +1,75 °C en 2023 |
-| **Année 2026** (au 27 décembre) | **+1,59 °C** | +0,71 °C | 2e plus chaud | +1,60 °C en 2024 |
+| Décembre (du 1er au 28) | **+1,84 °C** | +0,92 °C | **le plus chaud** | +1,76 °C en 2023 |
+| **Année 2026** (au 28 décembre) | **+1,59 °C** | +0,71 °C | 2e plus chaud | +1,60 °C en 2024 |
 
 Écart à 1850-1900 : estimation, avec les décalages mensuels de Copernicus, pour chaque jour, chaque mois et l'année. Un jour ou un mois au-dessus de 1,5 °C ne signifie pas que l'accord de Paris est dépassé : son seuil porte sur une moyenne de long terme.
 
@@ -77,6 +76,7 @@ En gras : au-dessus du record du jour. 102 simulations d'ECMWF du 29 décembre 2
 
 | Jour | Valeur | Record | Ancien record |
 |---|---|---|---|
+| 28 décembre 2026 | 13,63 °C | Pour un 28 décembre | 13,53 °C, 28 décembre 2023 |
 | 27 décembre 2026 | 13,63 °C | Pour un 27 décembre | 13,51 °C, 27 décembre 2023 |
 | 26 décembre 2026 | 13,57 °C | Pour un 26 décembre | 13,50 °C, 26 décembre 2023 |
 | 21 décembre 2026 | 13,39 °C | Pour un 21 décembre | 13,38 °C, 21 décembre 2023 |
@@ -86,15 +86,14 @@ En gras : au-dessus du record du jour. 102 simulations d'ECMWF du 29 décembre 2
 | 17 décembre 2026 | 13,39 °C | Pour un 17 décembre | 13,37 °C, 17 décembre 2024 |
 | 16 décembre 2026 | 13,44 °C | Pour un 16 décembre | 13,37 °C, 16 décembre 2024 |
 | 15 décembre 2026 | 13,47 °C | Pour un 15 décembre | 13,37 °C, 15 décembre 2024 |
-| 14 décembre 2026 | 13,44 °C | Pour un 14 décembre | 13,43 °C, 14 décembre 2024 |
 
-## Océans, 60°S-60°N : 27 décembre 2026
+## Océans, 60°S-60°N : 28 décembre 2026
 
 **20,99 °C**, soit **+0,77 °C** par rapport à la normale 1991-2020.
 
-C'est **le plus chaud** des 27 décembre depuis 1979.
+C'est **le plus chaud** des 28 décembre depuis 1979.
 
-🔴 **Record pour un 27 décembre** : l'ancien était de 20,84 °C, le 27 décembre 2023.
+🔴 **Record pour un 28 décembre** : l'ancien était de 20,85 °C, le 28 décembre 2023.
 
 ![Température de surface des océans](images/oceans_temperature.png)
 
@@ -102,14 +101,14 @@ C'est **le plus chaud** des 27 décembre depuis 1979.
 
 | Période | Température | Écart à la normale | Rang depuis 1979 |
 |---|---|---|---|
-| Décembre, du 1er au 27 | 20,96 °C | +0,79 °C | **le plus chaud** |
-| 2026, du 1er janvier au 27 décembre | 20,93 °C | +0,58 °C | **le plus chaud** |
+| Décembre, du 1er au 28 | 20,96 °C | +0,79 °C | **le plus chaud** |
+| 2026, du 1er janvier au 28 décembre | 20,93 °C | +0,58 °C | **le plus chaud** |
 
 | Record à battre | Valeur | Date |
 |---|---|---|
 | Absolu | 21,11 °C | 24 août 2026 |
 | Pour un mois de décembre | 20,99 °C | 23 décembre 2026 |
-| Pour un 27 décembre | 20,84 °C | 27 décembre 2023 |
+| Pour un 28 décembre | 20,85 °C | 28 décembre 2023 |
 
 ### Anomalies par mois en 2026
 
@@ -128,12 +127,13 @@ C'est **le plus chaud** des 27 décembre depuis 1979.
 | Septembre | **+0,70 °C** | **le plus chaud** | +0,56 °C en 2023 |
 | Octobre | **+0,75 °C** | **le plus chaud** | +0,58 °C en 2023 |
 | Novembre | **+0,77 °C** | **le plus chaud** | +0,59 °C en 2023 |
-| Décembre (du 1er au 27) | **+0,79 °C** | **le plus chaud** | +0,60 °C en 2023 |
+| Décembre (du 1er au 28) | **+0,79 °C** | **le plus chaud** | +0,60 °C en 2023 |
 
 **Jours records sur les 30 derniers : 30** (les 10 plus récents ci-dessous)
 
 | Jour | Valeur | Record | Ancien record |
 |---|---|---|---|
+| 28 décembre 2026 | 20,99 °C | Pour un 28 décembre | 20,85 °C, 28 décembre 2023 |
 | 27 décembre 2026 | 20,99 °C | Pour un 27 décembre | 20,84 °C, 27 décembre 2023 |
 | 26 décembre 2026 | 20,98 °C | Pour un 26 décembre | 20,85 °C, 26 décembre 2023 |
 | 25 décembre 2026 | 20,99 °C | Pour un 25 décembre | 20,84 °C, 25 décembre 2023 |
@@ -143,7 +143,6 @@ C'est **le plus chaud** des 27 décembre depuis 1979.
 | 21 décembre 2026 | 20,98 °C | Pour un 21 décembre | 20,82 °C, 21 décembre 2023 |
 | 20 décembre 2026 | 20,99 °C | Pour un mois de décembre | 20,99 °C, 19 décembre 2026 |
 | 19 décembre 2026 | 20,99 °C | Pour un mois de décembre | 20,97 °C, 18 décembre 2026 |
-| 18 décembre 2026 | 20,97 °C | Pour un mois de décembre | 20,96 °C, 12 décembre 2026 |
 
 ---
 
