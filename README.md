@@ -21,16 +21,18 @@ C'est **le plus chaud** des 31 décembre depuis 1940.
 | Jour | Température | Écart à 1850-1900 | Marge | Record à battre ce jour-là |
 |---|---|---|---|---|
 | 1er janvier 2027 | 13,65 °C | **+2,12 °C** | ± 0,04 °C | 13,40 °C en 2024 |
-| 2 janvier 2027 | 13,70 °C | **+2,18 °C** | ± 0,05 °C | 13,30 °C en 2024 |
+| 2 janvier 2027 | 13,70 °C | **+2,17 °C** | ± 0,04 °C | 13,30 °C en 2024 |
 | 3 janvier 2027 | 13,71 °C | **+2,20 °C** | ± 0,05 °C | 13,24 °C en 2025 |
-| 4 janvier 2027 | 13,73 °C | **+2,22 °C** | ± 0,06 °C | 13,18 °C en 2025 |
-| 5 janvier 2027 | 13,80 °C | **+2,30 °C** | ± 0,07 °C | 13,14 °C en 2025 |
-| 6 janvier 2027 | 13,82 °C | **+2,32 °C** | ± 0,08 °C | 13,16 °C en 2026 |
-| 7 janvier 2027 | 13,79 °C | **+2,31 °C** | ± 0,09 °C | 13,19 °C en 2025 |
-| 8 janvier 2027 | 13,77 °C | **+2,29 °C** | ± 0,11 °C | 13,21 °C en 2025 |
-| 9 janvier 2027 | 13,76 °C | **+2,28 °C** | ± 0,12 °C | 13,22 °C en 2025 |
+| 4 janvier 2027 | 13,74 °C | **+2,24 °C** | ± 0,05 °C | 13,18 °C en 2025 |
+| 5 janvier 2027 | 13,83 °C | **+2,33 °C** | ± 0,05 °C | 13,14 °C en 2025 |
+| 6 janvier 2027 | 13,86 °C | **+2,37 °C** | ± 0,06 °C | 13,16 °C en 2026 |
+| 7 janvier 2027 | 13,82 °C | **+2,34 °C** | ± 0,07 °C | 13,19 °C en 2025 |
+| 8 janvier 2027 | 13,77 °C | **+2,29 °C** | ± 0,08 °C | 13,21 °C en 2025 |
+| 9 janvier 2027 | 13,74 °C | **+2,26 °C** | ± 0,09 °C | 13,22 °C en 2025 |
+| 10 janvier 2027 | 13,70 °C | **+2,23 °C** | ± 0,11 °C | 13,23 °C en 2025 |
+| 11 janvier 2027 | 13,69 °C | **+2,23 °C** | ± 0,12 °C | 13,20 °C en 2025 |
 
-En gras : au-dessus du record du jour. 102 simulations d'ECMWF du 31 décembre 2026 : les modèles IFS et AIFS, et leurs ensembles de 50 scénarios chacun, corrigés de leur écart récent avec ERA5. La marge vient des erreurs constatées sur 107 anciennes prévisions. Données ouvertes ECMWF, licence CC-BY 4.0.
+En gras : au-dessus du record du jour. 102 simulations d'ECMWF du 2 janvier 2027 : les modèles IFS et AIFS, et leurs ensembles de 50 scénarios chacun, corrigés de leur écart récent avec ERA5. La marge vient des erreurs constatées sur 108 anciennes prévisions. Données ouvertes ECMWF, licence CC-BY 4.0.
 
 | Période | Température | Écart à 1850-1900 | Écart à 1991-2020 | Rang depuis 1940 |
 |---|---|---|---|---|
